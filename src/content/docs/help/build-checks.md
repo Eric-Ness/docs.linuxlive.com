@@ -77,7 +77,7 @@ The build installs the distro, unattended, onto a blank 64 GB virtual disk, then
 - **installed-uefi-sb**: the installed disk starts alone, under UEFI with Secure Boot, to the desktop.
 - **installed-bios**: the installed disk starts alone under BIOS (not on ARM, which has no BIOS).
 
-Fedora-based distros install from the system image the build publishes to GitHub's package registry, so the install test runs only when the build publishes it (`publish-image: true`, which the template sets). Otherwise the summary says `No image published (publish-image is off); skipped the install test`. See [Installing](/help/installing/).
+A Fedora-based distro installs from the system image the build publishes to GitHub's package registry (`publish-image: true`, which the template sets). A build that publishes none installs from the USB stick instead, so its test runs with no internet in the virtual machine, and twice: also from a BIOS start (**install-bios**), after which that disk must start under BIOS too (**installed-from-bios**). See [Installing](/help/installing/).
 
 If the spec asks for automatic login, the test install keeps the spec's setting, so the installed disk reaching the desktop proves it.
 

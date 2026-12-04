@@ -20,10 +20,10 @@ At the top are the distro's name, a badge ("Waiting" or "Building") and a line s
 | Building the system image | The spec is compiled and the system is built from Ubuntu's or Fedora's packages. |
 | Making the ISO | The system is packed into the ISO, and the ISO is inspected. |
 | Boot tests | The ISO is started five ways in a virtual PC. |
-| Install test | The ISO installs itself to a disk, and the disk is started. For Fedora-based builds this step is called "Checking the results", since they are live only. |
+| Install test | The ISO installs itself to a disk, and the disk is started. A Fedora-based build does this twice, from a UEFI start and from a BIOS start, with no internet. |
 | Publishing the download | The ISO and its files are uploaded. |
 
-A build on linuxlive.com's server takes about 15 minutes, Fedora a little longer. The box beside the steps says the same, under "While you wait".
+A build on linuxlive.com's server takes about 15 minutes for Ubuntu and 45 for Fedora. The box beside the steps says the same, under "While you wait".
 
 ![A build page part-way through: the first four steps ticked, Boot tests running, and a While you wait box beside them](../../../assets/shots/build-running.png)
 
@@ -34,9 +34,9 @@ The page changes to look like a Library distro's page. The badges say "Ready", t
 - **The desktop.** A screenshot of the desktop as the boot test saw it, on the first start from USB.
 - **At a glance.** The download's size, how many boot tests passed (for example "5 of 5"), the day it was built, and the day it will be deleted.
 - **Get it.** **Download ISO**, with its size in GiB. Under it is the ISO's SHA-256 checksum with a **Copy** button. Check your download against it: see [Make your first distro](/start/first-distro/#4-check-the-download).
-- **Installable or live only.** An Ubuntu-based build says "Installable: start it, then choose Install on the desktop or in the boot menu. The installer erases one whole disk." A Fedora-based one says "Live only: linuxlive.com cannot make Fedora-based builds installable yet."
+- **Installable or live only.** An Ubuntu-based build says "Installable: start it, then choose Install on the desktop or in the boot menu. The installer erases one whole disk." A Fedora-based one adds "The installed system does not update itself: to get a newer build, install it again, or make the distro in your own GitHub (Keep it for good)."
 - **Every package and its source.** A link to the list of every package in the ISO, its version and the source package it came from.
-- **Boot-tested.** Each test with a tick or a cross: the five boots, then for Ubuntu-based builds "Installed to a disk", "Started from that disk, with Secure Boot" and "Started from that disk, under BIOS". A distro with **Save files and settings on the USB stick** also shows "Saved files on the USB stick" and "Found them again after a restart".
+- **Boot-tested.** Each test with a tick or a cross: the five boots, then "Installed to a disk", "Started from that disk, with Secure Boot" and "Started from that disk, under BIOS", and for Fedora-based builds also "Installed from a BIOS start". A distro with **Save files and settings on the USB stick** also shows "Saved files on the USB stick" and "Found them again after a restart".
 - **Read the build log.** The whole log of the build, at the bottom of the page.
 
 If the page says "Built. The download is being published; this page shows it in a moment.", the build has finished and the files are still uploading. Wait; it carries on by itself.

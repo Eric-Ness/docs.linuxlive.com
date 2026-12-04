@@ -45,13 +45,12 @@ A progress bar follows. When it finishes: "*name* is installed. Restart, remove 
 
 In a virtual machine with no disk at all, the installer says: "no disks were found; in a virtual machine, add a disk of 20 GB or more and restart". A large distro, such as a GIS workstation, may need 32 GB.
 
-## Fedora-based distros need the internet
+## Fedora-based distros: from the internet or from the stick
 
-A Fedora-based distro does not install from the USB stick. It downloads its system, about 3 GB, from the image its build published to GitHub's package registry. So:
+How a Fedora-based distro installs depends on whether its build published its system image to GitHub's package registry:
 
-- **Connect to a network first**, on the network icon in the panel. Without one the installer stops with "no internet connection: installing *name* downloads it (about 3 GB). Connect to a network and try again". It waits up to 90 seconds for a network that is still coming up.
-- **The build must have published its image.** A build in your GitHub from the template does (`publish-image: true`). Without it the installer says this build "was not published to a registry, so it cannot be installed (build it with GitHub Actions from the linuxlive template)".
-- **Build it for me** makes Fedora-based builds live only: linuxlive.com cannot make them installable yet. The build page says so. To install one, build it in your GitHub.
+- **Published** (a build in your GitHub from the template, `publish-image: true`): it downloads its system, about 3 GB, from that image, and afterwards updates itself from it. **Connect to a network first**, on the network icon in the panel. Without one the installer stops with "no internet connection: installing *name* downloads it (about 3 GB). Connect to a network and try again". It waits up to 90 seconds for a network that is still coming up.
+- **Not published** (**Build it for me**, or a build with `publish-image` off): it installs from the USB stick, with no network, since linuxlive 0.9.6. The installer window says "It is installed from this USB stick, without a network, and does not get new builds of itself afterwards." It reads the stick twice, so it takes longer than a download on a good connection: about 10 to 20 minutes in a virtual machine.
 
 Ubuntu-based distros install from the stick and need no internet.
 
@@ -66,13 +65,15 @@ Either way, the installed system starts with or without Secure Boot, on UEFI and
 
 ### Updates on Fedora
 
-A Fedora-based install follows the image its build published (tagged `:latest`, which moves only when a build passes every check). It updates as a whole with:
+A Fedora-based install from a published image follows that image (tagged `:latest`, which moves only when a build passes every check). It updates as a whole with:
 
 ```bash
 sudo bootc upgrade
 ```
 
 So when you rebuild your distro, every installed computer can take the new build. See [Rebuilds and updates](/distros/rebuilds-and-updates/).
+
+One installed from the stick has no image to follow (`bootc status` shows `localhost/linuxlive/<id>:installed`), so `bootc upgrade` finds nothing. Its Flatpak apps still update. For a newer build of the system, install the newer ISO again.
 
 ### Updates on Ubuntu
 

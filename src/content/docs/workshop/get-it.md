@@ -110,10 +110,10 @@ Allow pop-ups for linuxlive.com and press the button again. If you close the win
 **Build it for me** builds your distro on linuxlive.com's own builder, so you do not need a repository.
 
 - **Sign in.** It signs you in with GitHub in a pop-up. Here linuxlive.com "only asks who you are".
-- **About 20 minutes.** That is the Workshop's estimate. You are taken to your build's page, which shows its progress step by step. See [The build page](/distros/build-page/).
+- **About 15 minutes, 45 for Fedora.** That is the Workshop's estimate. You are taken to your build's page, which shows its progress step by step. See [The build page](/distros/build-page/).
 - **In public.** Everything about the build is public, the ISO included.
 - **Kept for 30 days.** You get a download link, kept for 30 days. After that the build is deleted ("No such build. Builds are kept for 30 days.").
-- **Fedora is live only.** A Fedora-based distro built this way boots and runs live, but has no installer yet. For a Fedora distro that installs, use **Build it in my GitHub**.
+- **Fedora does not update itself.** A Fedora-based distro built this way installs from the USB stick, but the installed system gets no new builds of itself. For a Fedora distro that updates, use **Build it in my GitHub**.
 - **No code of its own.** A distro with scripts or GitHub code is built only in your GitHub. The button is greyed out for it. Packages, files, settings and a boot splash are fine.
 
 If the builder is full, you see "linuxlive.com is building as many distros as it can right now. Try again in a few minutes."

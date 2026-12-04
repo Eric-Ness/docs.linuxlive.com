@@ -10,8 +10,8 @@ linuxlive is young. Everything below is known; there is no need to report it aga
 | Limit | What it means for you |
 | --- | --- |
 | **The installer erases a whole disk** | **Install** puts your distro on one disk and erases everything on it. No dual boot, no choice of partitions, no disk encryption. See [Installing](/help/installing/). |
-| **Fedora-based installs need the internet** | They download the system image the build published (about 3 GB). A build that did not publish its image cannot install. Ubuntu-based distros install offline. |
-| **Build it for me makes Fedora live only** | Fedora-based builds from linuxlive.com's own builder have no installable image. Build in your GitHub to install one. |
+| **Fedora-based installs from a published image need the internet** | They download the system image the build published (about 3 GB). Ubuntu-based distros, and Fedora builds that published no image, install offline from the stick. |
+| **Fedora installed from the stick does not update itself** | Fedora-based builds that published no image, such as those from **Build it for me**, install from the stick but have no image to update from: install a newer ISO to get a newer build. Build in your GitHub for one that updates. |
 | **The installer is tested in QEMU only** | Every build installs the distro in a virtual machine and starts the installed disk. It has not been tested on real hardware. |
 | **The Install label is not translated** | The **Install *name*** launcher is in English, whatever language the distro is set to. |
 
