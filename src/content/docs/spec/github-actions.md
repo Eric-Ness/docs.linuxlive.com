@@ -111,7 +111,7 @@ Fedora-based distros install by pulling their system image (a bootc image) from 
 2. The ISO's installer is told to install from `ghcr.io/<owner>/<repository>/<name>:latest`.
 3. Only when the whole build passes the Verify step is the image copied to `:latest`.
 
-Installed systems then follow `:latest` with `bootc upgrade`, so every later green build is an update for them. Installing needs the internet. Without `publish-image`, a Fedora-based ISO boots and runs live, but its installer says it cannot install this build, and the build's install test is skipped. Ubuntu-based ISOs install from the ISO itself and ignore `publish-image`. See [Installing](/help/installing/).
+Installed systems then follow `:latest` with `bootc upgrade`, so every later green build is an update for them. Installing needs the internet. Without `publish-image`, a Fedora-based ISO installs from the USB stick itself, with no internet, and the installed system gets no new builds; the build's install test installs it that way, from UEFI and BIOS starts. Ubuntu-based ISOs install from the ISO itself and ignore `publish-image`. See [Installing](/help/installing/).
 
 ## What a build does
 

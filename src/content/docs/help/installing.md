@@ -73,7 +73,13 @@ sudo bootc upgrade
 
 So when you rebuild your distro, every installed computer can take the new build. See [Rebuilds and updates](/distros/rebuilds-and-updates/).
 
-One installed from the stick has no image to follow (`bootc status` shows `localhost/linuxlive/<id>:installed`), so `bootc upgrade` finds nothing. Its Flatpak apps still update. For a newer build of the system, install the newer ISO again.
+One installed from the stick has no image to follow. `bootc status` shows `localhost/linuxlive/<id>:installed`, a name in the computer's own container storage, so `bootc upgrade` finds nothing new and Discover looks only for app updates. Its Flatpak apps still update. For a newer build of the system, install the newer ISO again.
+
+A system installed from the stick with a build from before linuxlive 0.9.7 names that image as if it were on a server, so Discover says "Update Issue" each time it opens. Nothing is wrong with the system. To make it name the image as local, run this with the distro's id from `bootc status` in place of `<id>`, then restart:
+
+```bash
+sudo unshare -m sh -c 'mount -o remount,rw /sysroot && bootc switch --mutate-in-place --transport containers-storage localhost/linuxlive/<id>:installed'
+```
 
 ### Updates on Ubuntu
 
