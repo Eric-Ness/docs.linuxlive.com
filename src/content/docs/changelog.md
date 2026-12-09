@@ -1,9 +1,54 @@
 ---
 title: Changelog
-description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.9.1, newest first.
+description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.10.0, newest first.
 ---
 
 These are the releases of the open-source build pipeline, [Eric-Ness/linuxlive](https://github.com/Eric-Ness/linuxlive), that linuxlive.com and the template build with. A distro repository builds with the release named in its `.github/workflows/build.yml`; see [Pin a release](/spec/github-actions/#pin-a-release). Dates are when each release was tagged.
+
+## v0.10.0 (9 December 2026)
+
+- **Debian 13 as a third base:** `base: debian` builds on Debian 13 (trixie), beside Ubuntu 26.04 and Fedora 44, with GNOME (Debian's `gnome-core`), KDE Plasma or Cinnamon (an X11 session), for `amd64` and `arm64`. Secure Boot uses Debian's own signed shim and GRUB, with the MOK manager from `shim-helpers-*-signed`. See [Catalog](/spec/catalog/#bases).
+- Debian boots live through live-boot and live-config. The ISO keeps the system in `live/` (`live/vmlinuz`, `live/initrd.img`, `live/filesystem.squashfs`) and starts it with `boot=live components quiet splash`. live-config makes the live user `live` and is given the spec's language, time zone and keyboard.
+- Debian-based distros install like Ubuntu's: from the ISO, with no network, with the same installer, and the installed system updates with apt.
+- **Persistence on Debian:** `persistence: true` now works on Ubuntu and Debian; Fedora still refuses it. live-boot saves to a partition labelled `persistence`, which linuxlive makes in the free space after the ISO on the first saving boot (it needs at least 512 MiB), so that boot's changes are kept too. The boot menu works as on Ubuntu, and CI's persistence test boots the stick twice on Debian too. See [persistence](/spec/reference/#persistence).
+- `packages` on Debian are names from Debian's archive, installed with apt. Debian images never install `firefox-esr` or `thunderbird` (apps come from Flathub), `dracut`, `cloud-init`, or `bsd-mailx` and `exim4`, a mail server Cinnamon would otherwise bring.
+- **A default web browser on every base:** a spec with Firefox, or else Chromium, makes it the system's default browser, in `/etc/xdg/mimeapps.list`.
+- Heroic Games Launcher can be built for `arm64`, now that Flathub builds it.
+- Five new examples on Debian: `testos-debian` (KDE Plasma), `lawndarts-debian` (Cinnamon), `settings-debian` (GNOME, Spanish, every setting and persistence), `kiosk-debian` (a Firefox kiosk in French) and `macvm-debian` (ARM64, GNOME). CI builds and boots all sixteen examples; only the Ubuntu and Fedora TestOS and Lawn Darts are published for download. See [Examples](/spec/examples/).
+
+## v0.9.7 (8 December 2026)
+
+- **Discover no longer reports "Update Issue" on Fedora systems installed from the stick.** Such a system now names its image with the `containers-storage` transport, so Discover and `rpm-ostree` treat it as local and do not try to reach a server. Flatpak updates were never affected, and systems installed from a published image are unchanged.
+- The install test checks the installed image's transport: `containers-storage` for stick installs, `registry` for the rest.
+- A system installed from a v0.9.6 stick can be fixed in place; see [Installing](/help/installing/#updates-on-fedora).
+
+## v0.9.6 (4 December 2026)
+
+- **Fedora-based ISOs install without a published image.** ISOs from **Build it for me**, and any build without `publish-image`, were live only on Fedora. They now install from the stick, with no network, and the disk still needs 20 GB. A system installed this way gets no new builds of itself, and the installer says so before it starts. Builds that publish their image install from the registry as before.
+- Installing from the stick shows real progress. It is slower than a download on a good connection, because the stick is read twice: about 10 to 17 minutes in CI's virtual machines.
+- Unpublished Fedora builds are install-tested with the virtual machine's internet off, from UEFI and from BIOS starts, and the installed system must have no failed services.
+
+## v0.9.5 (27 November 2026)
+
+- Refreshing software metadata no longer asks for a password. App stores such as GNOME Software refresh Flatpak and PackageKit data while the live session is briefly idle, and polkit asked for an administrator password. A polkit rule now allows those two refreshes for local users on every base and desktop.
+
+## v0.9.4 (21 November 2026)
+
+- **Builds no longer fail when Docker Hub limits anonymous pulls.** Ubuntu's base image now comes from Amazon's mirror of Docker's official image, `public.ecr.aws/docker/library/ubuntu:26.04`, with the same digest. A new step pulls the base image before the build, trying the mirror and then Docker Hub over three rounds.
+- `check_catalog.py` checks images on public.ecr.aws as well.
+
+## v0.9.3 (21 November 2026)
+
+- **Installed Fedora systems show the boot splash.** They started without `rhgb`, so Plymouth showed the text console instead of the distro's splash. The image now carries `rhgb quiet` for bootc to apply when it installs the system, and keeps it on updates.
+- The install test fails an installed Fedora disk whose kernel command line lacks `rhgb`.
+
+## v0.9.2 (23 October 2026)
+
+- **Cinnamon can print on Ubuntu, without an error at every login.** Cinnamon's printers applet runs `lpstat`, which nothing installed, so its helper crashed at every login and Ubuntu showed an "internal error" notice. Cinnamon on Ubuntu now installs `cups`, `cups-bsd` and `system-config-printer`.
+- **Fedora's Cinnamon gets its printer settings:** `system-config-printer` and `cups-pk-helper`, as Fedora's own Cinnamon spin has.
+- **A crash fails the build.** The boot check reports every crash (crash reports, core dumps, a Python program's exception) and notices a desktop shell that crashed and came back. Any crash in the live session or on the installed desktop now fails `session` or `install`. The session check also fails if a program Cinnamon's printers applet runs is missing.
+- Emulated ARM64 tests run on a Neoverse N1 processor model, not QEMU's `max`, which made gnome-shell crash in emulated boots of heavy sessions.
+- Known: Cinnamon on Ubuntu sometimes crashes in Mesa's llvmpipe shortly after login (about one boot in eight, under a virtual machine's software graphics). Since this release that fails the build when it happens.
 
 ## v0.9.1 (22 October 2026)
 

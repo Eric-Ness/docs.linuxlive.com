@@ -9,7 +9,7 @@ Each kind of extra except packages sits in a section you click open. On **Get it
 
 ## Packages
 
-Package names from your base's own archive, separated by spaces: Ubuntu's apt archive, or Fedora's for a Fedora base. The field reminds you which: "Names are Ubuntu's, from its own archive: one word each, like vim". On Fedora the example becomes `vim-enhanced`, because Fedora names that package differently.
+Package names from your base's own archive, separated by spaces: Ubuntu's apt archive, Fedora's for a Fedora base, or Debian's for a Debian base (look names up on [packages.debian.org](https://packages.debian.org/)). They are installed with apt on Ubuntu and Debian and with dnf on Fedora. The field reminds you which: "Names are Ubuntu's, from its own archive: one word each, like vim", with "Debian's" or "Fedora's" in place of "Ubuntu's" on those bases. On Fedora the example becomes `vim-enhanced`, because Fedora names that package differently.
 
 Under the field, the Workshop lists what it will install, word by word: "Will install 2: htop, vim." That makes it easy to spot a sentence typed by mistake.
 

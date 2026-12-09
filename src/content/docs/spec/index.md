@@ -50,7 +50,7 @@ schema_version: 1            # always 1
 name: Classroom OS           # up to 40 characters; boot menu, About screen, os-release
 id: classroom                # optional; made from name when left out
 version: "2026.10"           # keep the quotes
-base: ubuntu                 # ubuntu (26.04 LTS) or fedora (44)
+base: ubuntu                 # ubuntu (26.04 LTS), fedora (44) or debian (13)
 desktop: gnome               # gnome, kde or cinnamon
 apps:                        # catalog app ids, installed from Flathub
   - firefox
@@ -82,7 +82,7 @@ firefox:                      # needs firefox in apps
   bookmarks:
     - name: Example
       url: https://example.org/
-persistence: true             # keep changes on the USB stick (Ubuntu only)
+persistence: true             # keep changes on the USB stick (Ubuntu or Debian)
 arches: [amd64, arm64]        # also an ISO for ARM virtual machines
 packages:                     # from the base's own archive
   - htop
@@ -160,7 +160,7 @@ Each app must exist on Flathub, be an app (not a runtime) and be built for every
 | `branding/wallpaper: file 'wallpaper.png' not found` | Paths are relative to the spec file. Check the folder and the spelling, including upper and lower case. |
 | `id: could not derive a valid id from name ...; set id explicitly` | Add an `id:` line yourself. |
 | `settings/dock/0: 'vlc' is not one of the spec's apps or flathub apps; only apps the distro has can be pinned` | Add the app to `apps` or `flathub`, or take it off the dock. |
-| `persistence: only Ubuntu-based distros can save changes to the USB stick so far ...` | Use `base: ubuntu`, or remove `persistence`. |
+| `persistence: only Ubuntu- and Debian-based distros can save changes to the USB stick so far ...` | Use `base: ubuntu` or `base: debian`, or remove `persistence`. |
 
 ## Opening a spec in the Workshop
 

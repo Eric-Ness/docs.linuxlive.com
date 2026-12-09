@@ -13,7 +13,7 @@ The steps run across the top of the Workshop. Click any of them to jump straight
 
 | Step | What you choose | Page |
 | --- | --- | --- |
-| 1. Base | Ubuntu or Fedora, and whether to build for ARM too | [Base](/workshop/base/) |
+| 1. Base | Ubuntu, Fedora or Debian, and whether to build for ARM too | [Base](/workshop/base/) |
 | 2. Desktop | GNOME, KDE Plasma or Cinnamon | [Desktop](/workshop/desktop/) |
 | 3. Apps | Bundles, single apps, and any app from Flathub | [Apps](/workshop/apps/) |
 | 4. Look | Name, version, accent colour, wallpaper, logo, boot splash | [Look](/workshop/look/) |

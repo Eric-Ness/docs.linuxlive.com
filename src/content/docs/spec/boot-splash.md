@@ -18,7 +18,7 @@ branding:
 
 ## How it works
 
-Plymouth is the program that draws the boot splash on Ubuntu and Fedora. linuxlive installs your script and images as a Plymouth theme called `linuxlive`, using Plymouth's script plugin, and packs it into the initramfs, the small file system every boot loads first.
+Plymouth is the program that draws the boot splash on Ubuntu, Fedora and Debian. linuxlive installs your script and images as a Plymouth theme called `linuxlive`, using Plymouth's script plugin, and packs it into the initramfs, the small file system every boot loads first.
 
 - Your script loads each image **by file name**, without its folder: `Image("bar.png")`.
 - Your **logo is there too, as `watermark.png`**. You do not list it in `images`, and no image of yours may have that name.

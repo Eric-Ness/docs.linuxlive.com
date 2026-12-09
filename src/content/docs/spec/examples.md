@@ -1,9 +1,9 @@
 ---
 title: Examples
-description: The eleven example specs in the pipeline's repository, what each one shows, and two of them in full.
+description: The sixteen example specs in the pipeline's repository, what each one shows, and two of them in full.
 ---
 
-The pipeline's repository has eleven example specs in [examples/](https://github.com/Eric-Ness/linuxlive/tree/main/examples). CI builds and boots every one of them on each change to the pipeline, so each is a spec known to work at v0.9.1. Copy the one closest to what you want and change it.
+The pipeline's repository has sixteen example specs in [examples/](https://github.com/Eric-Ness/linuxlive/tree/main/examples). CI builds and boots every one of them on each change to the pipeline, so each is a spec known to work at v0.10.0. Copy the one closest to what you want and change it.
 
 Their art is in `examples/assets/`, so the paths in them start with `assets/`.
 
@@ -20,8 +20,13 @@ Their art is in `examples/assets/`, so the paths in them start with `assets/`.
 | `kiosk-fedora.yaml` | Gioco Linux | Fedora 44 | KDE underneath | A GCompris kiosk in Italian, which needs no network |
 | `macvm-ubuntu.yaml` | TestOS ARM | Ubuntu 26.04 | GNOME | An ISO for ARM virtual machines only (`arches: [arm64]`) |
 | `macvm-fedora.yaml` | TestOS ARM | Fedora 44 | KDE Plasma | The same on Fedora |
+| `testos-debian.yaml` | TestOS | Debian 13 | KDE Plasma | The same extras on Debian |
+| `lawndarts-debian.yaml` | Lawn Darts Linux | Debian 13 | Cinnamon | The same boot splash and dock on Debian |
+| `settings-debian.yaml` | Aula Linux | Debian 13 | GNOME | Every setting in Spanish on Debian, saving to the USB stick included |
+| `kiosk-debian.yaml` | Borne Linux | Debian 13 | GNOME underneath | The Firefox kiosk in French on Debian |
+| `macvm-debian.yaml` | TestOS ARM | Debian 13 | GNOME | The ARM-only ISO on Debian |
 
-CI publishes only the TestOS and Lawn Darts ISOs, which linuxlive.com offers for download. The others exist to prove the settings, kiosk mode and ARM builds in running systems.
+CI publishes only the Ubuntu and Fedora TestOS and Lawn Darts ISOs, which linuxlive.com offers for download. The others, the Debian ones among them, exist to prove the settings, kiosk mode and ARM builds in running systems.
 
 ## Lawn Darts Linux on Ubuntu
 
@@ -94,7 +99,7 @@ settings:
   # Pinned to the dock after the file manager (since v0.9.0).
   dock:
     - firefox
-# Save files and settings on the USB stick (Ubuntu only, since v0.7.0).
+# Save files and settings on the USB stick (Ubuntu since v0.7.0, Debian since v0.10.0).
 persistence: true
 firefox:
   homepage: https://linuxlive.com/
@@ -105,13 +110,13 @@ firefox:
 
 Things to notice:
 
-- `hidden_apps` uses desktop file names. On Ubuntu 26.04, Help is `org.gnome.Yelp` and the terminal is `org.gnome.Ptyxis`.
-- `persistence: true` only works on Ubuntu. Change `base` to `fedora` and the check refuses it.
+- `hidden_apps` uses desktop file names. On Ubuntu 26.04, Help is `org.gnome.Yelp` and the terminal is `org.gnome.Ptyxis`. Debian 13's GNOME terminal is `org.gnome.Console`, which `settings-debian.yaml` hides instead.
+- `persistence: true` works on Ubuntu and, since v0.10.0, on Debian. Change `base` to `fedora` and the check refuses it.
 - `firefox` needs `firefox` in `apps`.
 
 ## The others in brief
 
-**TestOS** (`testos-ubuntu.yaml`, `testos-fedora.yaml`) adds `htop` from the base's archive, copies `assets/extras/motd` to `/etc/motd`, runs a build, a first-boot and a first-login script from `assets/extras/`, and installs a file from a pinned commit of the linuxlive repository:
+**TestOS** (`testos-ubuntu.yaml`, `testos-fedora.yaml`, `testos-debian.yaml`) adds `htop` from the base's archive, copies `assets/extras/motd` to `/etc/motd`, runs a build, a first-boot and a first-login script from `assets/extras/`, and installs a file from a pinned commit of the linuxlive repository:
 
 ```yaml
 repos:
@@ -131,7 +136,7 @@ settings:
     - firefox
 ```
 
-**Borne Linux** (`kiosk-ubuntu.yaml`) is a Firefox kiosk. `desktop: gnome` is still required: the **Install** boot entry starts it so the installer can run.
+**Borne Linux** (`kiosk-ubuntu.yaml`, `kiosk-debian.yaml`) is a Firefox kiosk. `desktop: gnome` is still required: the **Install** boot entry starts it so the installer can run.
 
 ```yaml
 kiosk:

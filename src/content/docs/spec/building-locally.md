@@ -39,7 +39,7 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-To build with a particular release, as GitHub does, check out its tag: `git checkout v0.9.1`.
+To build with a particular release, as GitHub does, check out its tag: `git checkout v0.10.0`.
 
 ## 3. Build
 
@@ -109,7 +109,7 @@ done
 | `persist-1` | UEFI | a writable stick image | First of two boots for `persistence`; `--disk` is a raw copy of the ISO made bigger |
 | `persist-2` | UEFI | the same stick image | Must find what `persist-1` saved |
 
-An install test, as the GitHub build runs it for an Ubuntu-based ISO:
+An install test, as the GitHub build runs it for an Ubuntu- or Debian-based ISO:
 
 ```bash
 qemu-img create -f qcow2 build/disk.qcow2 64G

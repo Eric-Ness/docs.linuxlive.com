@@ -36,7 +36,7 @@ Get-FileHash .\my-distro.iso -Algorithm SHA256
 
 On Linux, `sha256sum my-distro.iso`; on macOS, `shasum -a 256 my-distro.iso`. The result must match the checksum on the page, character for character. A `.sha256` file also sits beside each ISO on downloads.linuxlive.com.
 
-The page also links to **every package and its source**, a list of each package in the ISO with its version and the source package it came from. [linuxlive.com/source/](https://linuxlive.com/source/) explains how to get that source code from Ubuntu or Fedora, and linuxlive's written offer to supply it.
+The page also links to **every package and its source**, a list of each package in the ISO with its version and the source package it came from. [linuxlive.com/source/](https://linuxlive.com/source/) explains how to get that source code from Ubuntu, Fedora or Debian (on Debian, `apt-get source <package>=<version>` with source repositories turned on, or [sources.debian.org](https://sources.debian.org/) and [snapshot.debian.org](https://snapshot.debian.org/) for older versions), and linuxlive's written offer to supply it.
 
 Then try it: [VirtualBox](/help/virtualbox/), [USB stick](/help/usb-stick/).
 
@@ -150,4 +150,4 @@ A distro that breaks the rules is removed: its folder is deleted from the reposi
 
 ## Source code
 
-The ISOs hold Ubuntu's or Fedora's packages under their own licences, and linuxlive's own GPL code. [linuxlive.com/source/](https://linuxlive.com/source/) explains how to get the source of everything in an ISO, and carries linuxlive's written offer: write to abuse@linuxlive.com with the subject "Source request", naming the distro's page and the ISO's SHA-256. Each distro's spec and art are public in the Library repository, under the licence its listing names.
+The ISOs hold Ubuntu's, Fedora's or Debian's packages under their own licences, and linuxlive's own GPL code. [linuxlive.com/source/](https://linuxlive.com/source/) explains how to get the source of everything in an ISO, and carries linuxlive's written offer: write to abuse@linuxlive.com with the subject "Source request", naming the distro's page and the ISO's SHA-256. Each distro's spec and art are public in the Library repository, under the licence its listing names.

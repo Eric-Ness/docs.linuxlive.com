@@ -13,10 +13,10 @@ On the Workshop's last step, **Get it**, you see **Build it for me**, **Build it
 | --- | --- | --- | --- | --- |
 | Who builds it | linuxlive.com's build server | GitHub Actions, in a repository of yours | GitHub Actions, once you copy the template and upload the kit by hand | Your machine |
 | You need | A GitHub account | A GitHub account, and the linuxlive-com app installed on the repository | A GitHub account | Linux with root, podman, QEMU and a few ISO tools |
-| How long | About 15 to 20 minutes, after any builds ahead of yours | About 20 minutes for Ubuntu, 40 for Fedora | The same as in your GitHub | Depends on your machine |
+| How long | About 15 to 20 minutes, after any builds ahead of yours | About 20 minutes for Ubuntu or Debian, 40 for Fedora | The same as in your GitHub | Depends on your machine |
 | Where the ISO ends up | A download link on your [build page](/distros/build-page/) | Under **Artifacts** on the finished run, as a zip | Under **Artifacts** on the finished run, as a zip | A file on your disk |
 | How long it is kept | 30 days, then deleted | 7 days; build again any time for a fresh one | 7 days; build again any time | As long as you keep it |
-| Fedora-based ISO installs | No, live only | Yes | Yes | Only with a published system image |
+| Fedora-based ISO installs | Yes, from the stick, but the installed system does not update itself | Yes | Yes | Yes, from the stick without a published system image |
 | Scripts and GitHub code of its own | Not built | Built | Built | Built |
 | ARM ISO for Apple-silicon Macs | Not built | Built if you ask for it | Built if you ask for it | See [Building locally](/spec/building-locally/) |
 | Rebuilt every month | No | Yes | Yes | Up to you |
@@ -31,7 +31,7 @@ linuxlive.com builds the distro on its own server. Choose **Build it for me**, s
 - **One build at a time.** The server builds one distro at a time, so yours may wait for a build machine first. A build that waits 12 hours without starting is given up: "no build machine was free; start it again".
 - **Kept for 30 days.** Then the ISO and its page are deleted. There is no monthly rebuild.
 - **No code of its own.** A distro with scripts or GitHub code is refused: "This distro has scripts or GitHub code of its own. linuxlive.com builds only distros without code of their own; choose Build it in my GitHub to build it there." In the Workshop the button is greyed out for such a distro. Settings, Firefox's home page and bookmarks, kiosk mode, packages, files and a boot splash are all data, so they are fine.
-- **Fedora-based builds are live only.** They boot and run like any other, but cannot install: linuxlive.com publishes no system image for them, and Fedora-based distros install from one.
+- **Fedora-based builds do not update once installed.** They install from the USB stick with no internet, but linuxlive.com publishes no system image for them, so an installed system gets no new builds of itself. Ubuntu- and Debian-based builds install and update with apt as usual.
 - **PC only.** No ARM ISO is built here.
 - **Not while editing.** When you open one of your distros from My distros to change it, the Workshop offers **Save** instead.
 
@@ -78,4 +78,4 @@ python -m pip install -r requirements.txt
 python -m linuxlive validate ../my-distro/linuxlive.yaml
 ```
 
-[Building locally](/spec/building-locally/) covers the rest, including the boot tests. A plain local build publishes no system image, so a Fedora-based ISO built this way is live only.
+[Building locally](/spec/building-locally/) covers the rest, including the boot tests. A plain local build publishes no system image, so a Fedora-based ISO built this way installs from the stick and does not update itself afterwards.

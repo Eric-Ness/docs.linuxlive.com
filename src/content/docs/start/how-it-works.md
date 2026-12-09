@@ -9,12 +9,12 @@ linuxlive turns a short description of a distro into a live ISO. You choose a ba
 
 The ISO is one file you write to a USB stick or open in a virtual machine.
 
-- **It runs live.** Start a PC from the stick and your distro runs without touching the PC's disk. Nothing is saved when you shut down, unless an Ubuntu-based distro has **Save files and settings on the USB stick** turned on.
+- **It runs live.** Start a PC from the stick and your distro runs without touching the PC's disk. Nothing is saved when you shut down, unless an Ubuntu- or Debian-based distro has **Save files and settings on the USB stick** turned on.
 - **It starts on old and new PCs.** The same ISO boots under BIOS and under UEFI, from a USB stick or a DVD.
-- **It works with Secure Boot on.** The boot path uses Ubuntu's or Fedora's own signed boot loader, so you do not have to turn Secure Boot off. See [Secure Boot](/help/secure-boot/).
-- **It can install itself.** An "Install" icon on the live desktop and an "Install" entry in the boot menu put the distro on a computer's disk. The installer erases one whole disk. Fedora-based distros install from a system image the build publishes, so installing them needs the internet. See [Installing](/help/installing/).
+- **It works with Secure Boot on.** The boot path uses Ubuntu's, Fedora's or Debian's own signed boot loader, so you do not have to turn Secure Boot off. See [Secure Boot](/help/secure-boot/).
+- **It can install itself.** An "Install" icon on the live desktop and an "Install" entry in the boot menu put the distro on a computer's disk. The installer erases one whole disk. Ubuntu- and Debian-based distros install from the stick with no internet. Fedora-based distros install from the system image the build published, which needs the internet, or, when the build published none, from the stick. See [Installing](/help/installing/).
 
-Underneath is Ubuntu 26.04 LTS or Fedora 44, with GNOME, KDE Plasma or Cinnamon on top. Apps come from Flathub. Your name, logo, wallpaper and accent colour replace Ubuntu's and Fedora's own branding, from the boot menu to the About screen.
+Underneath is Ubuntu 26.04 LTS, Fedora 44 or Debian 13, with GNOME, KDE Plasma or Cinnamon on top. Apps come from Flathub. Your name, logo, wallpaper and accent colour replace the base's own branding, from the boot menu to the About screen.
 
 ## Spec plus art makes a kit
 
@@ -53,10 +53,10 @@ Every build, wherever it runs, goes through the same steps of the open-source pi
 
 1. **Check the spec.** The spec is checked against linuxlive's rules: known apps, an image of the right size, a version in the right form. Apps added by their Flathub ID are looked up on Flathub. A problem here stops the build before anything is built.
 2. **Compile.** linuxlive turns the spec into build instructions for a system image, with your branding laid over it.
-3. **Build the image.** Ubuntu-based distros start from Ubuntu's own image and install the desktop with Ubuntu's packages. Fedora-based ones start from Fedora's Atomic desktop images, so installed systems can later update as one image.
+3. **Build the image.** Ubuntu- and Debian-based distros start from their base's own container image and install the desktop with its packages, using apt. Fedora-based ones start from Fedora's Atomic desktop images, so installed systems can later update as one image.
 4. **Assemble the ISO.** The system is packed into one ISO that starts from a DVD or a USB stick, under BIOS or UEFI, with the signed boot loader for Secure Boot. The Flathub apps are already inside.
 5. **Boot it.** The ISO is started in QEMU, a virtual PC, in five ways (below). A small service inside the image reports what it sees: the distro's name, the firmware, whether Secure Boot is on, the apps, the boot splash, the desktop, and any system service that failed.
-6. **Install it.** The ISO installs itself to a blank virtual disk, and the installed system is started again from that disk, under UEFI with Secure Boot and under BIOS. Fedora-based builds skip this step when they publish no system image, as with **Build it for me**: those ISOs are live only. A distro with **Save files and settings on the USB stick** is also started twice from a stick, to check that the second start finds what the first one saved.
+6. **Install it.** The ISO installs itself to a blank virtual disk, and the installed system is started again from that disk, under UEFI with Secure Boot and under BIOS. A Fedora-based build that publishes no system image, as with **Build it for me**, installs from the stick with the virtual PC's internet off. A distro with **Save files and settings on the USB stick** is also started twice from a stick, to check that the second start finds what the first one saved.
 7. **Verify.** The reports and screenshots are checked against the spec. The build fails if the system shows the wrong name, the upstream boot splash, a failed system service, or a desktop without your wallpaper.
 
 Only a build that passes every step gives you an ISO. When one fails, the step that failed says why: see [Failed builds](/help/failed-builds/) and [Build checks](/help/build-checks/).

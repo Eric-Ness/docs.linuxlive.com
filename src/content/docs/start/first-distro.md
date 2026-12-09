@@ -13,7 +13,7 @@ Everything starts filled in. You could press **Next** all the way to the end and
 
 ## 2. Make your choices
 
-1. **Base**: Ubuntu or Fedora. Pick Ubuntu if you are unsure. See [Base](/workshop/base/).
+1. **Base**: Ubuntu, Fedora or Debian. Pick Ubuntu if you are unsure. See [Base](/workshop/base/).
 2. **Desktop**: GNOME, KDE Plasma or Cinnamon. See [Desktop](/workshop/desktop/).
 3. **Apps**: a bundle, single apps, or any app from Flathub. See [Apps](/workshop/apps/).
 4. **Look**: the name, version, accent colour, wallpaper and logo. Without your own files the kit uses a placeholder. See [Look](/workshop/look/).

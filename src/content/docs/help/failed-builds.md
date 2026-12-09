@@ -35,7 +35,7 @@ The Workshop checks your choices with the same rules as the pipeline. While anyt
 | The kiosk app must be one of the apps you chose. | Pick a kiosk app from your apps. |
 | Only your own apps can be pinned to the dock (not ...): add them on the Apps step, or unpin them. | Add the app, or unpin it. |
 | At most 12 apps on the dock. | Unpin some. |
-| Saving changes on the USB stick works on Ubuntu-based distros only, for now: choose Ubuntu on the Base step, or turn it off. | See [Persistence on Fedora](#persistence-on-fedora). |
+| Saving changes on the USB stick works on Ubuntu- and Debian-based distros only, for now: choose Ubuntu or Debian on the Base step, or turn it off. | See [Persistence on Fedora](#persistence-on-fedora). |
 | A computer name is lower-case letters, digits and dashes, up to 63, not starting or ending with a dash. | Change the computer name. |
 | Menu entries are file names like org.gnome.Tour (not ...). | Type the desktop file's name, without `.desktop`. |
 | linuxlive's own menu entries cannot be hidden. | Remove that entry. |
@@ -157,12 +157,12 @@ or, for a pale wallpaper, `the pale wallpaper's 9 main colours cover 31% of the 
 **What you see**: **Check the spec** fails with:
 
 ```
-  - persistence: only Ubuntu-based distros can save changes to the USB stick so far (Fedora's live boot keeps a saved layer only on a partition nothing makes on a written stick)
+  - persistence: only Ubuntu- and Debian-based distros can save changes to the USB stick so far (Fedora's live boot keeps a saved layer only on a partition nothing makes on a written stick)
 ```
 
 **Why**: Fedora's live boot can keep changes only on a partition that something has made on the stick beforehand, and nothing does that for a written ISO.
 
-**What to do**: take `persistence: true` out, or switch the base to Ubuntu.
+**What to do**: take `persistence: true` out, or switch the base to Ubuntu or Debian.
 
 ## ARM limits
 

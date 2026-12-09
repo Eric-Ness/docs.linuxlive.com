@@ -79,7 +79,7 @@ The button is hidden while a build is running.
 
 ### Update to a newer linuxlive
 
-When a newer linuxlive release is out than the one your distro builds with, the card shows "linuxlive v0.9.1 is out; this distro builds with v0.8.1." and a button, **Update to linuxlive v0.9.1**. If the distro's monthly rebuild is off, the button reads **Turn on monthly rebuilds** instead.
+When a newer linuxlive release is out than the one your distro builds with, the card shows "linuxlive v0.10.0 is out; this distro builds with v0.9.7." and a button, **Update to linuxlive v0.10.0**. If the distro's monthly rebuild is off, the button reads **Turn on monthly rebuilds** instead.
 
 On GitHub, either one opens a pull request in your repository that changes `.github/workflows/build.yml`. It moves the release the workflow builds with, and turns on the monthly rebuild if it is missing. Nothing changes until you merge it; merging builds and boot-tests the distro with the new release. [Rebuilds and updates](/distros/rebuilds-and-updates/) shows exactly what the pull request changes.
 

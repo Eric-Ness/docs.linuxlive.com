@@ -3,7 +3,7 @@ title: Writing a USB stick
 description: Check the ISO's SHA-256, write it to a USB stick on Windows, macOS or Linux, and start a computer from it.
 ---
 
-You need the ISO and a USB stick of **8 GB or more**. Ubuntu-based ISOs are about 3 GB and Fedora-based ones about 4.5 GB.
+You need the ISO and a USB stick of **8 GB or more**. Ubuntu- and Debian-based ISOs are about 3 GB and Fedora-based ones about 4.5 GB.
 
 :::danger
 Writing the ISO erases everything on the stick. Copy off anything you need first.
@@ -90,9 +90,9 @@ Leave Secure Boot on: see [Secure Boot](/help/secure-boot/).
 
 ## Keep your changes on a bigger stick
 
-A plain live stick forgets everything at shutdown. A distro built with persistence (Ubuntu-based only) can keep your files, settings and added apps on the stick instead:
+A plain live stick forgets everything at shutdown. A distro built with persistence (Ubuntu- or Debian-based only) can keep your files, settings and added apps on the stick instead:
 
-- The boot menu's first entry, **Try *name version*, saving your changes on the USB stick**, saves. The first time, it makes a partition labelled `writable` in the free space after the ISO, and finds it again on every start.
+- The boot menu's first entry, **Try *name version*, saving your changes on the USB stick**, saves. The first time, it makes a partition in the free space after the ISO, labelled `writable` on Ubuntu and `persistence` on Debian, and finds it again on every start. What you change on that first start is kept too. On Debian the partition is made only if at least 512 MiB is free after the ISO.
 - **Try *name version* without saving anything** starts clean, and leaves what was saved alone.
 - **Install** always installs the clean system, without what was saved.
 

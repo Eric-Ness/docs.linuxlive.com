@@ -3,7 +3,7 @@ title: Apps
 description: Picking apps with bundles, single app chips and a search of every app on Flathub.
 ---
 
-The third step asks "What will you use it for?". Every app comes from Flathub, so the same list works on Ubuntu and Fedora. The apps are installed in the ISO, ready when it starts.
+The third step asks "What will you use it for?". Every app comes from Flathub, so the same list works on Ubuntu, Fedora and Debian. The apps are installed in the ISO, ready when it starts.
 
 The step has three parts, top to bottom: bundles, all apps, and a search of Flathub.
 

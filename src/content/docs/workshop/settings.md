@@ -15,7 +15,7 @@ On **Get it**, the Settings line of the summary lists what you set, for example 
 
 The language of menus, dates and the apps' words, from the base's translations. The list has 27 languages, among them English (United Kingdom), Deutsch, Français, Español, Italiano, Português, Polski, 日本語 and 中文（简体）. Left alone, it is English (United States).
 
-For Japanese, Chinese and Korean on Ubuntu, the build adds fonts for those scripts.
+For Japanese, Chinese and Korean on Ubuntu and Debian, the build adds fonts for those scripts.
 
 ## Keyboard
 
@@ -35,15 +35,17 @@ Left empty, it is your distro's id, the short name made from its name: My Distro
 
 ## Save files and settings on the USB stick
 
-Off by default. **Ubuntu-based distros only, for now.**
+Off by default. **Ubuntu- and Debian-based distros only, for now.** The help next to the box says "(Ubuntu- and Debian-based only)".
 
 Normally a live system forgets everything at shutdown. With this on, the boot menu's first entry keeps what you change, the files and apps you add, in the USB stick's free space. The first time, it makes a partition in the space left after the ISO, and finds it again on every boot. A second entry in the boot menu starts clean without touching what was saved. Installing always installs the clean system. This is often called persistence, and in the spec it is [`persistence: true`](/spec/reference/#persistence).
+
+On Debian the stick needs at least 512 MiB free after the ISO for the partition to be made. The first start's changes are kept too, as on Ubuntu.
 
 On Fedora the box is greyed out. The reason, as the Workshop puts it: "Fedora's live boot cannot keep changes on a written stick". Fedora keeps changes only on a partition that something has to make on the stick beforehand, and nothing does that for a written ISO.
 
 If you turn it on and then switch to Fedora, **Get it** shows:
 
-> Saving changes on the USB stick works on Ubuntu-based distros only, for now: choose Ubuntu on the Base step, or turn it off.
+> Saving changes on the USB stick works on Ubuntu- and Debian-based distros only, for now: choose Ubuntu or Debian on the Base step, or turn it off.
 
 ## Log in automatically
 
@@ -76,7 +78,7 @@ Commas and new lines work as separators too, and a `.desktop` ending is taken of
 - at most 50 entries
 - linuxlive's own entries cannot be hidden ("linuxlive's own menu entries cannot be hidden.")
 
-On Ubuntu the entry stays hidden when its package is updated.
+On Ubuntu and Debian the entry stays hidden when its package is updated.
 
 ## Firefox
 

@@ -108,7 +108,7 @@ const PAGES = {
   'start/first-distro': ['Workshop'],
   'start/ways-to-build': ['Build it for me', 'linuxlive-distro'],
   workshop: ['Base', 'Desktop', 'Apps', 'Look', 'Settings', 'Extras', 'Get it'],
-  'workshop/base': ['Ubuntu', 'Fedora', 'ARM'],
+  'workshop/base': ['Ubuntu', 'Fedora', 'Debian', 'ARM'],
   'workshop/desktop': ['GNOME', 'KDE Plasma', 'Cinnamon'],
   'workshop/apps': ['Flathub'],
   'workshop/look': ['Accent', 'Wallpaper', 'Logo', 'splash', 'watermark.png'],
@@ -122,7 +122,7 @@ const PAGES = {
   'distros/library': ['Library', 'linuxlive-library'],
   spec: ['linuxlive.yaml', 'validate'],
   'spec/reference': ['schema_version', 'branding', 'splash', 'dock', 'kiosk', 'persistence', 'arches'],
-  'spec/catalog': ['firefox', 'de_DE'],
+  'spec/catalog': ['firefox', 'de_DE', 'debian'],
   'spec/examples': ['testos'],
   'spec/boot-splash': ['Plymouth', 'watermark.png', 'Window.GetWidth'],
   'spec/dock': ['Nemo', 'Dolphin'],
@@ -135,7 +135,7 @@ const PAGES = {
   'help/secure-boot': ['shim'],
   'help/installing': ['erase'],
   'help/known-limits': ['Fedora'],
-  changelog: ['0.9.1', '0.9.0', '0.1.'],
+  changelog: ['0.10.0', '0.9.1', '0.9.0', '0.1.'],
 };
 
 function content() {

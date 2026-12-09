@@ -1,6 +1,6 @@
 ---
 title: Known limits
-description: What linuxlive cannot do yet, what has not been tested, and the known problems, as of linuxlive 0.9.1.
+description: What linuxlive cannot do yet, what has not been tested, and the known problems, as of linuxlive 0.10.0.
 ---
 
 linuxlive is young. Everything below is known; there is no need to report it again, though an issue with new details is always welcome at github.com/Eric-Ness/linuxlive/issues.
@@ -10,7 +10,7 @@ linuxlive is young. Everything below is known; there is no need to report it aga
 | Limit | What it means for you |
 | --- | --- |
 | **The installer erases a whole disk** | **Install** puts your distro on one disk and erases everything on it. No dual boot, no choice of partitions, no disk encryption. See [Installing](/help/installing/). |
-| **Fedora-based installs from a published image need the internet** | They download the system image the build published (about 3 GB). Ubuntu-based distros, and Fedora builds that published no image, install offline from the stick. |
+| **Fedora-based installs from a published image need the internet** | They download the system image the build published (about 3 GB). Ubuntu- and Debian-based distros, and Fedora builds that published no image, install offline from the stick. |
 | **Fedora installed from the stick does not update itself** | Fedora-based builds that published no image, such as those from **Build it for me**, install from the stick but have no image to update from: install a newer ISO to get a newer build. Build in your GitHub for one that updates. |
 | **The installer is tested in QEMU only** | Every build installs the distro in a virtual machine and starts the installed disk. It has not been tested on real hardware. |
 | **The Install label is not translated** | The **Install *name*** launcher is in English, whatever language the distro is set to. |
@@ -19,11 +19,11 @@ linuxlive is young. Everything below is known; there is no need to report it aga
 
 | Limit | What it means for you |
 | --- | --- |
-| **Persistence is Ubuntu-only** | Fedora's live boot keeps changes only on a partition that something has made on the stick beforehand, and nothing does that for a written ISO. Fedora-based distros forget everything at shutdown. |
+| **Persistence is Ubuntu and Debian only** | Fedora's live boot keeps changes only on a partition that something has made on the stick beforehand, and nothing does that for a written ISO. Fedora-based distros forget everything at shutdown. On Debian the stick needs at least 512 MiB free after the ISO, or nothing is saved. |
 | **Persistence needs a real stick** | A virtual machine starting from the ISO file has nowhere to save. See [Booting in VirtualBox](/help/virtualbox/). |
 | **No kernel choice** | Each base brings its own kernel, and hardware support is what that kernel provides. |
 | **Cinnamon has no accent colour** | Its theme fixes the colours. |
-| **Big ISOs** | About 3 GB on Ubuntu and 4.5 GB on Fedora. The TestOS Fedora example (4.45 GiB) does not fit on a single-layer DVD (4.7 GB): use a USB stick. |
+| **Big ISOs** | About 3 GB on Ubuntu and Debian and 4.5 GB on Fedora. The TestOS Fedora example (4.45 GiB) does not fit on a single-layer DVD (4.7 GB): use a USB stick. |
 | **A large initramfs on Fedora** | About 265 MB, because one image serves both live and installed starts. Boots take a little longer to load. |
 
 ## ARM
@@ -41,8 +41,8 @@ linuxlive is young. Everything below is known; there is no need to report it aga
 | --- | --- |
 | **Real hardware** | Every build boots in QEMU. No linuxlive ISO has been tested on real hardware yet. Reports are very welcome. |
 | **Secure Boot on real PCs** | It works with Secure Boot firmware in QEMU, using each base's signed boot chain. See [Secure Boot](/help/secure-boot/). |
-| **VirtualBox** | Only the TestOS Ubuntu example has been tried in VirtualBox. |
-| **GNOME on Fedora, KDE on Ubuntu** | These compile and are covered by linuxlive's unit tests, but CI does not build or boot them. CI boots GNOME on Ubuntu, KDE on Fedora, and Cinnamon on both. |
+| **VirtualBox** | Only the TestOS Ubuntu example has been tried in VirtualBox. No Debian-based ISO has been. |
+| **GNOME on Fedora, KDE on Ubuntu** | These compile and are covered by linuxlive's unit tests, but CI does not build or boot them. CI boots GNOME on Ubuntu and Debian, KDE on Fedora and Debian, and Cinnamon on all three. |
 | **Ventoy and other writers that unpack the ISO** | linuxlive's USB tests write the image byte for byte. See [USB stick](/help/usb-stick/). |
 
 ## Known problems

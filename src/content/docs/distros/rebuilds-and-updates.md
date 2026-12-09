@@ -7,7 +7,7 @@ A live ISO never updates itself. A build that is months old still has the securi
 
 | | What changes | What stays the same |
 | --- | --- | --- |
-| A rebuild | The packages: the newest from Ubuntu or Fedora | Your spec, and the linuxlive release |
+| A rebuild | The packages: the newest from Ubuntu, Fedora or Debian | Your spec, and the linuxlive release |
 | An update to a newer linuxlive | The pipeline that builds and checks the distro | Your spec |
 | A new version | Your spec: whatever you changed, and its version number | The linuxlive release |
 
@@ -61,19 +61,19 @@ Your repository's workflow builds with one fixed release of linuxlive, named in 
 ```yaml
 jobs:
   build:
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.9.1
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.10.0
     with:
       spec: linuxlive.yaml
       publish-image: true
 ```
 
-The `@v0.9.1` at the end is the release. A monthly rebuild uses the same release every time, so your distro never changes under you. New releases bring new features and fixes, listed in the [changelog](/changelog/) and on [linuxlive's releases page](https://github.com/Eric-Ness/linuxlive/releases). To use one, the pin has to move.
+The `@v0.10.0` at the end is the release. A monthly rebuild uses the same release every time, so your distro never changes under you. New releases bring new features and fixes, listed in the [changelog](/changelog/) and on [linuxlive's releases page](https://github.com/Eric-Ness/linuxlive/releases). To use one, the pin has to move.
 
 ### From My distros
 
-When a newer release is out, the distro's card says so, for example "linuxlive v0.9.1 is out; this distro builds with v0.8.1.", with a button, **Update to linuxlive v0.9.1**.
+When a newer release is out, the distro's card says so, for example "linuxlive v0.10.0 is out; this distro builds with v0.9.7.", with a button, **Update to linuxlive v0.10.0**.
 
-The button opens a pull request in your repository, on a branch named after the release, such as `linuxlive-v0.9.1`. It changes only `.github/workflows/build.yml`:
+The button opens a pull request in your repository, on a branch named after the release, such as `linuxlive-v0.10.0`. It changes only `.github/workflows/build.yml`:
 
 - the release in the `uses:` line, and the comment at the top that names it
 - `packages: write` under `permissions:` and `publish-image: true` under `with:`, if they are missing (Fedora-based distros need them to install)
@@ -85,9 +85,9 @@ If you press the button again before merging, the same pull request is updated. 
 
 ### By hand
 
-Edit `.github/workflows/build.yml` on GitHub and change `@v0.9.1` to the new release. Committing to `main` starts the build.
+Edit `.github/workflows/build.yml` on GitHub and change the release after `@` to the new one, for example `@v0.9.7` to `@v0.10.0`. Committing to `main` starts the build.
 
-A new release can add spec fields. Your existing spec keeps working with the old release, but a field only a newer release knows is refused by the old one's spec check. For example, a pinned dock (new in v0.9.0) fails the check on a distro that still builds with v0.8.1. Move the pin first.
+A new release can add spec fields. Your existing spec keeps working with the old release, but a field only a newer release knows is refused by the old one's spec check. For example, a pinned dock (new in v0.9.0) fails the check on a distro that still builds with v0.8.1. Likewise `base: debian` (new in v0.10.0) fails on a distro still on v0.9.7. Move the pin first.
 
 ## New versions
 

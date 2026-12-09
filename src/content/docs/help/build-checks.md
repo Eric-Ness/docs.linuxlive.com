@@ -5,7 +5,7 @@ description: Every test a linuxlive build runs on your distro, what each check m
 
 Every build, whichever way you start it, runs the same pipeline: it checks the spec, builds the system, makes the ISO, starts that ISO in virtual machines, and then compares what it saw with your spec. A build is green only when every check passes.
 
-The checks are derived from your spec, never copied from the results. A build that boots the wrong name, Ubuntu's or Fedora's own boot splash, a failed system service, or a desktop without your wallpaper fails.
+The checks are derived from your spec, never copied from the results. A build that boots the wrong name, Ubuntu's, Fedora's or Debian's own boot splash, a failed system service, or a desktop without your wallpaper fails.
 
 ## 1. Checking the spec
 
@@ -19,7 +19,7 @@ The offline part checks, among other things:
 - the wallpaper is a PNG or JPEG of at least 1280 by 720, and the logo a square PNG of 128, 256 or 512 pixels;
 - the boot splash, files and scripts are inside the spec's folder and within their limits;
 - the language, keyboard and time zone are known, the dock and the kiosk app name apps the distro has, and Firefox's home page and bookmarks come with Firefox;
-- `persistence` is only on an Ubuntu base, and every catalog app exists for each CPU in `arches`.
+- `persistence` is only on an Ubuntu or Debian base, and every catalog app exists for each CPU in `arches`.
 
 `--online` then asks Flathub's API about each app in `flathub`, for every CPU the spec builds for. Each must exist on Flathub, be an app (not a runtime), and be built for that CPU. Flathub's verified mark is shown in the log but not required. An app built on a runtime that gets no more updates gives a warning, not a failure: Flathub may list it under a new ID.
 
@@ -62,9 +62,9 @@ Without KVM (hardware virtualisation) every one of these is five times longer, b
 
 ## 3. The persistence test
 
-Only for a spec with `persistence: true` (Ubuntu only). The build copies the ISO onto an 8 GB stick image, so there is free space after it, and starts it twice from that stick:
+Only for a spec with `persistence: true` (Ubuntu or Debian). The build copies the ISO onto an 8 GB stick image, so there is free space after it, and starts it twice from that stick:
 
-- **First start** (`persist-1`): the live desktop comes up from the default boot entry, which saves changes. Casper, Ubuntu's live system, makes its `writable` partition on the stick. Nothing has been saved yet.
+- **First start** (`persist-1`): the live desktop comes up from the default boot entry, which saves changes. The partition changes are saved to is made on the stick: on Ubuntu, casper, Ubuntu's live system, makes one labelled `writable`; on Debian, linuxlive's own boot script makes one labelled `persistence` for live-boot, Debian's live system. Nothing has been saved yet.
 - **Second start** (`persist-2`): the system must find what the first start wrote, both a file of the system's and one in the user's home folder, and it must be a new start, not the first one again.
 
 The build page shows these as **Saved files on the USB stick** and **Found them again after a restart**.
@@ -139,7 +139,7 @@ These come from the `uefi-usb` boot.
 | Desktop shell | The program that draws the desktop is your desktop's (GNOME Shell, Plasma or Cinnamon). In kiosk mode it is Cage, running as the user `linuxlive-kiosk`. |
 | Installer on the desktop | The live desktop shows the installer's icon (not in kiosk mode). On Ubuntu with GNOME, the icon is trusted, so a double-click starts it, and the desktop icons themselves are drawn. |
 | Installer can see disks | The installer's window can list the disks as the live user. |
-| No welcome wizard | Ubuntu's or Fedora's own first-login wizard does not open. |
+| No welcome wizard | The base's own first-login wizard does not open. |
 | Shell after 30 seconds | The desktop shell is still running 30 seconds after login. |
 | Shell until the end | It kept running until the test finished, after the screenshots. If it crashed, the line says how long after login. |
 
@@ -186,12 +186,12 @@ First-boot scripts only run on an installed system, so they are checked by the i
 
 See [Settings](/workshop/settings/) and [The dock](/spec/dock/).
 
-**Ubuntu's and Fedora's own branding**
+**The base's own branding**
 
 | Check | What it means |
 | --- | --- |
 | Fedora's logos | Fedora's logo packages are not installed. |
-| `/etc/issue` | Ubuntu only: the login text starts with your name and version. |
+| `/etc/issue` | Ubuntu and Debian: the login text starts with your name and version. |
 | Show Apps icon | Ubuntu with GNOME: the dock shows GNOME's grid, not the Ubuntu logo. |
 | KDE launcher | KDE: the application launcher shows your logo. |
 | SELinux | Fedora only: SELinux is enforcing. |
@@ -221,15 +221,14 @@ In kiosk mode there is no wallpaper on screen, so the check is instead that the 
 
 ### install: the installed system
 
-Fedora builds that published no image have nothing to check here.
-
 | Check | What it means |
 | --- | --- |
 | Install finished | The unattended install completed. If not, the line gives the installer's error. |
 | Boots to the desktop | The installed disk starts to the desktop under UEFI with Secure Boot, from the disk and not the ISO. |
 | Secure Boot | It reports Secure Boot on. |
-| File system | Ubuntu: the root is ext4. Fedora: a composefs root on xfs. |
-| Updates | Fedora: it is a bootc system that updates from the image the build published. Ubuntu: casper, the live system, is removed. |
+| File system | Ubuntu and Debian: the root is ext4. Fedora: a composefs root on xfs. |
+| Updates | Fedora: it is a bootc system that follows the image the build published, or, installed from the stick, a local image (`containers-storage`) that Discover does not try to reach. Ubuntu: casper, the live system, is removed. Debian: live-boot and live-config are removed. |
+| Boot splash | Fedora: the installed system starts with `rhgb`, so Plymouth shows your splash. |
 | User | The only login user is `tester`, and the session runs as `tester` (or `linuxlive-kiosk` in kiosk mode). |
 | Automatic login | With `autologin: true`, the login screen logs `tester` in. |
 | Name | os-release `NAME` is your distro's name. |
@@ -246,7 +245,7 @@ Only with `persistence: true`.
 | --- | --- |
 | Desktop from the stick | Both starts reach the live desktop. |
 | Saving entry | The default boot entry is the one that saves changes. |
-| Writable partition | Casper's `writable` partition is on the stick. |
+| Saving partition | The partition changes are saved to is on the stick: casper's `writable` on Ubuntu, `persistence` on Debian. |
 | Empty at first | The first start finds nothing saved yet. |
 | System kept | The second start finds what the first wrote to the system. |
 | Home kept | The second start finds what the first wrote to the user's files. |

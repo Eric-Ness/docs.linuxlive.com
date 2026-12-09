@@ -60,4 +60,4 @@ FAIL session: the dock pins 'org.gnome.Nautilus.desktop org.mozilla.firefox.desk
 
 Kiosk distros have no desktop, so their dock is not checked.
 
-The examples cover every desktop and base the feature applies to: `settings-ubuntu.yaml` (GNOME on Ubuntu), `settings-fedora.yaml` (KDE Plasma on Fedora, with a Flathub app first), `settings-cinnamon.yaml` (Cinnamon on Fedora) and `lawndarts-ubuntu.yaml` (Cinnamon on Ubuntu). See [Examples](/spec/examples/).
+The examples cover every desktop and base the feature applies to: `settings-ubuntu.yaml` (GNOME on Ubuntu), `settings-fedora.yaml` (KDE Plasma on Fedora, with a Flathub app first), `settings-cinnamon.yaml` (Cinnamon on Fedora), `lawndarts-ubuntu.yaml` (Cinnamon on Ubuntu), and on Debian `settings-debian.yaml` (GNOME) and `lawndarts-debian.yaml` (Cinnamon). See [Examples](/spec/examples/).

@@ -1,9 +1,9 @@
 ---
 title: Catalog
-description: The bases, desktops, apps, languages and keyboard layouts a spec can name, as the pipeline's catalog lists them at v0.9.1.
+description: The bases, desktops, apps, languages and keyboard layouts a spec can name, as the pipeline's catalog lists them at v0.10.0.
 ---
 
-The catalog is the list of what the pipeline knows how to build: bases, desktops, apps, languages and keyboard layouts. It lives in [catalog.yaml](https://github.com/Eric-Ness/linuxlive/blob/main/linuxlive/data/catalog.yaml) in the pipeline's repository. The tables below are from v0.9.1.
+The catalog is the list of what the pipeline knows how to build: bases, desktops, apps, languages and keyboard layouts. It lives in [catalog.yaml](https://github.com/Eric-Ness/linuxlive/blob/main/linuxlive/data/catalog.yaml) in the pipeline's repository. The tables below are from v0.10.0.
 
 ## Bases
 
@@ -11,26 +11,29 @@ The catalog is the list of what the pipeline knows how to build: bases, desktops
 | --- | --- | --- | --- | --- |
 | `ubuntu` | Ubuntu 26.04 LTS | 26.04 | the official `ubuntu:26.04` container image; the desktop is installed with apt | casper |
 | `fedora` | Fedora 44 | 44 | Fedora's Atomic (bootc) image for the desktop | dracut's dmsquash-live, with SELinux enforcing |
+| `debian` | Debian 13 | 13 (trixie) | the official `debian:trixie` container image; the desktop is installed with apt | live-boot, with live-config setting up the live user |
 
 On Ubuntu, Firefox, Thunderbird and snapd from Ubuntu's archive are never installed, because they install snaps, which cannot run in a container build; apps come from Flathub instead. Fedora images swap `fedora-logos` for Fedora's own neutral `generic-logos`.
 
-Both bases build for `amd64` and `arm64` (see [arches](/spec/reference/#arches)).
+On Debian (since v0.10.0), `firefox-esr` and `thunderbird` are never installed, because apps come from Flathub; nor are `dracut` and `cloud-init`, or `bsd-mailx` and `exim4`, a mail server Cinnamon would otherwise bring along. Debian's ISO keeps the live system in `live/` (`live/vmlinuz`, `live/initrd.img`, `live/filesystem.squashfs`) and starts it with `boot=live components quiet splash`. Secure Boot uses Debian's own signed shim and GRUB, with the MOK manager from `shim-helpers-amd64-signed` (or `-arm64-`).
+
+All three bases build for `amd64` and `arm64` (see [arches](/spec/reference/#arches)).
 
 ## Desktops
 
-Every desktop is available on both bases.
+Every desktop is available on every base.
 
-| `desktop` | Label | On Ubuntu | On Fedora |
-| --- | --- | --- | --- |
-| `gnome` | GNOME | Ubuntu's minimal GNOME desktop (`ubuntu-desktop-minimal`) with GNOME Software and its Flatpak plugin | the Fedora Silverblue 44 image |
-| `kde` | KDE Plasma | Plasma with SDDM, Discover and its Flatpak backend, Konsole and Dolphin | the Fedora Kinoite 44 image |
-| `cinnamon` | Cinnamon | `cinnamon-core` with LightDM, the slick greeter, X11 and GNOME Software | Fedora's `base-atomic` 44 image (the one Silverblue and Kinoite are built from) plus Cinnamon, LightDM, GNOME Terminal and GNOME Software |
+| `desktop` | Label | On Ubuntu | On Fedora | On Debian |
+| --- | --- | --- | --- | --- |
+| `gnome` | GNOME | Ubuntu's minimal GNOME desktop (`ubuntu-desktop-minimal`) with GNOME Software and its Flatpak plugin | the Fedora Silverblue 44 image | GNOME's core desktop (`gnome-core`) with GNOME Software and its Flatpak plugin |
+| `kde` | KDE Plasma | Plasma with SDDM, Discover and its Flatpak backend, Konsole and Dolphin | the Fedora Kinoite 44 image | the same packages as on Ubuntu |
+| `cinnamon` | Cinnamon | `cinnamon-core` with LightDM, the slick greeter, X11 and GNOME Software | Fedora's `base-atomic` 44 image (the one Silverblue and Kinoite are built from) plus Cinnamon, LightDM, GNOME Terminal and GNOME Software | the same packages as on Ubuntu |
 
-Cinnamon runs as an X11 session on both bases. CI builds and boots GNOME on Ubuntu, KDE Plasma on Fedora and Cinnamon on both. GNOME on Fedora and KDE Plasma on Ubuntu compile and are covered by the unit tests, but are not boot-tested in CI.
+Cinnamon runs as an X11 session on every base. CI builds and boots GNOME on Ubuntu and Debian, KDE Plasma on Fedora and Debian, and Cinnamon on all three. GNOME on Fedora and KDE Plasma on Ubuntu compile and are covered by the unit tests, but are not boot-tested in CI.
 
 ## Apps
 
-Apps are installed from [Flathub](https://flathub.org/), so one id works on both bases. Use the id in the first column in `apps`. For any app not listed here, put its Flathub ID in `flathub` instead.
+Apps are installed from [Flathub](https://flathub.org/), so one id works on every base. Use the id in the first column in `apps`. For any app not listed here, put its Flathub ID in `flathub` instead.
 
 | App id | Name | Flathub ID | ARM64 |
 | --- | --- | --- | --- |
@@ -49,7 +52,7 @@ Apps are installed from [Flathub](https://flathub.org/), so one id works on both
 | `vscode` | Visual Studio Code | `com.visualstudio.code` | yes |
 | `steam` | Steam | `com.valvesoftware.Steam` | no |
 | `lutris` | Lutris | `net.lutris.Lutris` | no |
-| `heroic` | Heroic Games Launcher | `com.heroicgameslauncher.hgl` | no |
+| `heroic` | Heroic Games Launcher | `com.heroicgameslauncher.hgl` | yes (since v0.10.0) |
 | `discord` | Discord | `com.discordapp.Discord` | no |
 | `gcompris` | GCompris | `org.kde.gcompris` | yes |
 | `tuxpaint` | Tux Paint | `org.tuxpaint.Tuxpaint` | yes |
@@ -61,7 +64,7 @@ Each app makes the ISO bigger, because its Flatpak runtime comes too. Apps that 
 
 ## Languages
 
-Values for `settings.language`. The Ubuntu and Fedora columns are the language packs each base installs.
+Values for `settings.language`. The Ubuntu and Fedora columns are the language packs each base installs. Debian has no language packs.
 
 | `language` | Label | Ubuntu packs | Fedora langpack |
 | --- | --- | --- | --- |
@@ -93,7 +96,7 @@ Values for `settings.language`. The Ubuntu and Fedora columns are the language p
 | `zh_CN` | 中文（简体） | `zh-hans` | `zh_CN` |
 | `ko_KR` | 한국어 | `ko` | `ko` |
 
-On Ubuntu the build installs `language-pack-<pack>`, plus `language-pack-gnome-<pack>` on GNOME and Cinnamon, `language-pack-kde-<pack>` on KDE, and `cinnamon-l10n` on Cinnamon. Japanese, Chinese and Korean also get `fonts-noto-cjk` on Ubuntu. On Fedora it installs `langpacks-<langpack>`.
+On Ubuntu the build installs `language-pack-<pack>`, plus `language-pack-gnome-<pack>` on GNOME and Cinnamon, `language-pack-kde-<pack>` on KDE, and `cinnamon-l10n` on Cinnamon. Japanese, Chinese and Korean also get `fonts-noto-cjk` on Ubuntu. On Fedora it installs `langpacks-<langpack>`. On Debian, translations come with the programs; the build generates the locale and, for Japanese, Chinese and Korean, adds `fonts-noto-cjk`.
 
 ## Keyboards
 

@@ -3,7 +3,7 @@ title: Spec reference
 description: Every field in linuxlive.yaml, with its type, limits, default, the pipeline version it arrived in and what the build does with it.
 ---
 
-This page lists every field the spec format has, as of pipeline v0.9.1. The format itself is a JSON Schema, [spec.schema.json](https://github.com/Eric-Ness/linuxlive/blob/main/linuxlive/data/spec.schema.json); the limits below come from it and from the validator in the pipeline's `spec.py`, which checks what a schema cannot.
+This page lists every field the spec format has, as of pipeline v0.10.0. The format itself is a JSON Schema, [spec.schema.json](https://github.com/Eric-Ness/linuxlive/blob/main/linuxlive/data/spec.schema.json); the limits below come from it and from the validator in the pipeline's `spec.py`, which checks what a schema cannot.
 
 How to read the tables:
 
@@ -19,7 +19,7 @@ How to read the tables:
 | `name` | string | yes | | 1 to 40 characters; pattern `^[A-Za-z0-9](?:[A-Za-z0-9 ._+-]*[A-Za-z0-9+])?$` | v0.1.0 |
 | `id` | string | no | made from `name` | pattern `^[a-z][a-z0-9-]{1,29}$` (2 to 30 characters) | v0.1.0 |
 | `version` | string | yes | | pattern `^[0-9A-Za-z][0-9A-Za-z.+~-]{0,19}$` (1 to 20 characters) | v0.1.0 |
-| `base` | string | yes | | `ubuntu` or `fedora` | v0.1.0 |
+| `base` | string | yes | | `ubuntu`, `fedora` or `debian` (since v0.10.0) | v0.1.0 |
 | `desktop` | string | yes | | `gnome`, `kde` or `cinnamon` | v0.1.0 |
 | `apps` | list of strings | no | none | at most 50, no repeats; each `^[a-z0-9][a-z0-9-]*$` and in the catalog | v0.1.0 |
 | `flathub` | list of strings | no | none | at most 50, no repeats; each at most 255 characters, pattern `^[A-Za-z_][A-Za-z0-9_-]*(\.[A-Za-z_][A-Za-z0-9_-]*){2,}$` | v0.6.0 |
@@ -27,7 +27,7 @@ How to read the tables:
 | `settings` | mapping | no | the base's own | see [settings](#settings) | v0.5.0 |
 | `firefox` | mapping | no | Firefox's own | see [firefox](#firefox) | v0.5.0 |
 | `kiosk` | mapping | no | no kiosk | see [kiosk](#kiosk) | v0.5.0 |
-| `persistence` | boolean | no | `false` | Ubuntu only | v0.7.0 |
+| `persistence` | boolean | no | `false` | Ubuntu or Debian only | v0.7.0 |
 | `arches` | list of strings | no | `[amd64]` | at least 1, no repeats; `amd64`, `arm64` | v0.8.0 |
 | `packages` | list of strings | no | none | see [packages](#packages) | v0.4.0 |
 | `files` | list of mappings | no | none | see [files](#files) | v0.4.0 |
@@ -60,11 +60,11 @@ The disk label is the id and version in capitals, with other characters turned i
 
 ### base and desktop
 
-Every desktop is available on both bases. See the [catalog](/spec/catalog/#bases) for what each base and desktop installs. `ID` and `VERSION_ID` in `/etc/os-release` stay the base's own, so package tools keep working.
+Every desktop is available on every base. See the [catalog](/spec/catalog/#bases) for what each base and desktop installs. `ID` and `VERSION_ID` in `/etc/os-release` stay the base's own, so package tools keep working.
 
 ### apps
 
-Catalog app ids, installed as Flatpaks from Flathub when the ISO is assembled. The same id works on both bases. The check rejects an id that is not in the catalog (`apps: unknown app 'gimp2' (known apps: ...)`) and, when `arches` includes `arm64`, an app Flathub does not build for ARM (`apps: steam is not built for arm64 on Flathub; take it out or drop arm64 from arches`). The [catalog](/spec/catalog/#apps) lists the ids.
+Catalog app ids, installed as Flatpaks from Flathub when the ISO is assembled. The same id works on every base. The check rejects an id that is not in the catalog (`apps: unknown app 'gimp2' (known apps: ...)`) and, when `arches` includes `arm64`, an app Flathub does not build for ARM (`apps: steam is not built for arm64 on Flathub; take it out or drop arm64 from arches`). The [catalog](/spec/catalog/#apps) lists the ids.
 
 ### flathub
 
@@ -72,9 +72,12 @@ Any other Flathub app, by its Flathub ID, for example `org.gnome.Chess`. Offline
 
 ### persistence
 
-`true` makes the boot menu's first entry keep the live system's changes (files, settings, apps added) on the USB stick. The first time, casper makes a partition labelled `writable` in the free space after the ISO, and finds it again on every boot. A second entry, "without saving anything", starts clean and leaves what was saved alone. **Install** always installs the clean system.
+`true` makes the boot menu's first entry keep the live system's changes (files, settings, apps added) on the USB stick. The first time, a partition is made in the free space after the ISO, and found again on every boot. A second entry, "without saving anything", starts clean and leaves what was saved alone. **Install** always installs the clean system.
 
-Ubuntu-based distros only. On Fedora the check says `persistence: only Ubuntu-based distros can save changes to the USB stick so far`, because Fedora's live boot keeps a saved layer only on a partition that nothing makes on a written stick.
+- **Ubuntu** (since v0.7.0): casper, Ubuntu's live boot, makes the partition itself and labels it `writable`.
+- **Debian** (since v0.10.0): live-boot, Debian's live boot, saves to a partition labelled `persistence` but never makes one, so a boot script of linuxlive's makes it, before live-boot looks for it. The stick needs at least 512 MiB free after the ISO. The first saving boot's changes are kept too.
+
+Fedora-based distros cannot have it. On Fedora the check says `persistence: only Ubuntu- and Debian-based distros can save changes to the USB stick so far`, because Fedora's live boot keeps a saved layer only on a partition that nothing makes on a written stick.
 
 CI boots a copy of the ISO on a bigger stick twice and checks that the second boot finds what the first saved.
 
@@ -85,7 +88,7 @@ Which CPUs to build ISOs for. Each gets its own ISO and its own build job.
 | Value | For | Notes |
 | --- | --- | --- |
 | `amd64` | PCs, the default | Boots on BIOS and UEFI |
-| `arm64` | Virtual machines on Apple-silicon Macs (UTM, Parallels, VMware Fusion) | UEFI only; ARM has no BIOS. Seven catalog apps are not built for it: see the [catalog](/spec/catalog/#apps). |
+| `arm64` | Virtual machines on Apple-silicon Macs (UTM, Parallels, VMware Fusion) | UEFI only; ARM has no BIOS. Six catalog apps are not built for it: see the [catalog](/spec/catalog/#apps). |
 
 In GitHub the arm64 job is called `build arm64`, and its artifacts and image names end in `-arm64`.
 
@@ -137,7 +140,7 @@ What the check enforces besides the schema:
 - Each image must really be a PNG.
 - The script and the images together are at most 8 MB, because the splash rides in the initramfs that every boot loads first.
 
-On Fedora the build adds the `plymouth-plugin-script` package; Ubuntu's `plymouth` already has the script plugin.
+On Fedora the build adds the `plymouth-plugin-script` package; Ubuntu's and Debian's `plymouth` already have the script plugin.
 
 ## settings
 
@@ -155,7 +158,7 @@ How the system is set up. All of it is data: nothing here runs code of the spec'
 
 ### language
 
-A locale from the [catalog](/spec/catalog/#languages), for example `de_DE`. The system and the session run in it, and the build adds the base's translations: Ubuntu's language packs (and `cinnamon-l10n` on Cinnamon, and Noto CJK fonts for Japanese, Chinese and Korean), or Fedora's `langpacks-<language>`. Flatpak apps get their translations for that language too. An unknown locale gives `settings/language: 'xx_YY' is not one linuxlive knows (known: ...)`.
+A locale from the [catalog](/spec/catalog/#languages), for example `de_DE`. The system and the session run in it, and the build adds the base's translations: Ubuntu's language packs (and `cinnamon-l10n` on Cinnamon, and Noto CJK fonts for Japanese, Chinese and Korean), or Fedora's `langpacks-<language>`. Debian has no language packs: its translations come with the programs, so the build generates the locale and adds only the Noto CJK fonts for Japanese, Chinese and Korean. On Debian, live-config sets the language, keyboard and time zone at every live start, US English and UTC unless told otherwise, so the build tells it the spec's. Flatpak apps get their translations for that language too. An unknown locale gives `settings/language: 'xx_YY' is not one linuxlive knows (known: ...)`.
 
 ### keyboard
 
@@ -175,7 +178,7 @@ The computer's name on the network, for the live system and installed ones. Lowe
 
 ### hidden_apps
 
-Menu entries to hide, by desktop file name without `.desktop`, for example `org.gnome.Tour` or `org.kde.konsole`. The programs stay installed; only their menu entries are hidden. On Ubuntu the package's file is diverted, so upgrades keep it hidden. linuxlive's own entries (any name starting with `linuxlive`) cannot be hidden. A name that matches no entry is not an error.
+Menu entries to hide, by desktop file name without `.desktop`, for example `org.gnome.Tour` or `org.kde.konsole`. The programs stay installed; only their menu entries are hidden. On Ubuntu and Debian the package's file is diverted, so upgrades keep it hidden. linuxlive's own entries (any name starting with `linuxlive`) cannot be hidden. A name that matches no entry is not an error.
 
 ### dock
 
@@ -204,19 +207,19 @@ Kiosk mode: the computer starts straight into one app, full screen, with no desk
 | --- | --- | --- | --- |
 | `kiosk.app` | string | yes | a catalog id (`^[a-z0-9][a-z0-9-]*$`) or a Flathub ID; must be in `apps` or `flathub` |
 
-The app runs in Cage on the first console, as the user `linuxlive-kiosk`, instead of the login screen. If it closes, it starts again two seconds later. The other consoles stay reachable with Ctrl+Alt+F2. The boot menu's **Install** entry still starts the desktop, so the installer works. Firefox and Chromium start in their own kiosk modes. On Ubuntu the app runs through Xwayland, because Ubuntu 26.04's Cage crashes when a Wayland app asks for full screen. An app that is not in `apps` or `flathub` gives `kiosk/app: 'x' must be one of the spec's apps or flathub apps`.
+The app runs in Cage on the first console, as the user `linuxlive-kiosk`, instead of the login screen. If it closes, it starts again two seconds later. The other consoles stay reachable with Ctrl+Alt+F2. The boot menu's **Install** entry still starts the desktop, so the installer works. Firefox and Chromium start in their own kiosk modes. On Ubuntu and Debian the app runs through Xwayland, because their Cage is older than 0.3.0 and crashes when a Wayland app asks for full screen. An app that is not in `apps` or `flathub` gives `kiosk/app: 'x' must be one of the spec's apps or flathub apps`.
 
 `desktop` is still required: it is what **Install** starts and what an installed system uses.
 
 ## packages
 
-Packages from the base's own archive: Ubuntu's apt or Fedora's dnf. Since v0.4.0.
+Packages from the base's own archive: Ubuntu's or Debian's, with apt, or Fedora's, with dnf. Since v0.4.0. On Debian, look names up on [packages.debian.org](https://packages.debian.org/).
 
 | Type | Limits |
 | --- | --- |
 | list of strings | at most 100, no repeats; each `^[A-Za-z0-9][A-Za-z0-9+._-]{0,99}$` |
 
-They are installed after the desktop, the installer and linuxlive's own packages. Names differ between the bases: `vim` on Ubuntu is `vim-enhanced` on Fedora. A name the archive does not have fails the image build, not the check.
+They are installed after the desktop, the installer and linuxlive's own packages. Names differ between the bases: `vim` on Ubuntu and Debian is `vim-enhanced` on Fedora. A name the archive does not have fails the image build, not the check.
 
 ## files
 

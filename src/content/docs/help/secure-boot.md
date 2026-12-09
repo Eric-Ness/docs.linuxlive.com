@@ -7,9 +7,9 @@ Leave Secure Boot on. Every linuxlive ISO starts with it on.
 
 ## Why it works
 
-Secure Boot lets a computer start only software signed with a key it trusts. Most PCs trust Microsoft's keys, and Ubuntu and Fedora each ship a small first-stage loader, called shim, signed with them. Shim then checks GRUB, the boot menu, and GRUB checks the kernel, each signed by Ubuntu or Fedora.
+Secure Boot lets a computer start only software signed with a key it trusts. Most PCs trust Microsoft's keys, and Ubuntu, Fedora and Debian each ship a small first-stage loader, called shim, signed with them. Shim then checks GRUB, the boot menu, and GRUB checks the kernel, each signed by Ubuntu, Fedora or Debian.
 
-A linuxlive ISO uses exactly that chain from its base. When the ISO is made, it takes the base's own signed shim, GRUB and MOK manager from the built system and puts them on the ISO, and the kernel is the base's own. linuxlive does not re-sign any of them. On a PC the ISO starts with `EFI/BOOT/BOOTX64.EFI`, which is the shim.
+A linuxlive ISO uses exactly that chain from its base. When the ISO is made, it takes the base's own signed shim, GRUB and MOK manager from the built system and puts them on the ISO, and the kernel is the base's own. linuxlive does not re-sign any of them. On Debian, the MOK manager comes signed in its own package, `shim-helpers-amd64-signed` (`shim-helpers-arm64-signed` on ARM). On a PC the ISO starts with `EFI/BOOT/BOOTX64.EFI`, which is the shim.
 
 Every build checks this: one of the five boot tests, `uefi-sb-cd`, starts the ISO with Secure Boot firmware that has Microsoft's keys loaded, and the verifier fails unless the system reports Secure Boot on. The install test also starts the installed disk with Secure Boot on. See [What a build checks](/help/build-checks/).
 
@@ -26,7 +26,7 @@ Secure Boot has been tested with Secure Boot firmware in QEMU, not yet on real P
 
 ## Extra kernel modules
 
-linuxlive adds no drivers of its own; hardware support is what the base's kernel provides. Kernel modules that come with the base's kernel are signed by Ubuntu or Fedora along with it.
+linuxlive adds no drivers of its own; hardware support is what the base's kernel provides. Kernel modules that come with the base's kernel are signed by Ubuntu, Fedora or Debian along with it.
 
 A module from anywhere else, for example one a build script or a GitHub repo in your [extras](/workshop/extras/) compiles, is not signed by the base. With Secure Boot on, a kernel that enforces signatures will not load it. linuxlive does not sign modules and does not test this case.
 

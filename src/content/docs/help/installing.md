@@ -41,7 +41,7 @@ A progress bar follows. When it finishes: "*name* is installed. Restart, remove 
 ### Disk size
 
 - **Fedora-based**: the disk must be at least 20 GB.
-- **Ubuntu-based**: the disk must hold the system plus 4 GiB to spare. The installer works it out and shows the size it needs next to a disk that is too small.
+- **Ubuntu- and Debian-based**: the disk must hold the system plus 4 GiB to spare. The installer works it out and shows the size it needs next to a disk that is too small.
 
 In a virtual machine with no disk at all, the installer says: "no disks were found; in a virtual machine, add a disk of 20 GB or more and restart". A large distro, such as a GIS workstation, may need 32 GB.
 
@@ -52,14 +52,14 @@ How a Fedora-based distro installs depends on whether its build published its sy
 - **Published** (a build in your GitHub from the template, `publish-image: true`): it downloads its system, about 3 GB, from that image, and afterwards updates itself from it. **Connect to a network first**, on the network icon in the panel. Without one the installer stops with "no internet connection: installing *name* downloads it (about 3 GB). Connect to a network and try again". It waits up to 90 seconds for a network that is still coming up.
 - **Not published** (**Build it for me**, or a build with `publish-image` off): it installs from the USB stick, with no network, since linuxlive 0.9.6. The installer window says "It is installed from this USB stick, without a network, and does not get new builds of itself afterwards." It reads the stick twice, so it takes longer than a download on a good connection: about 10 to 20 minutes in a virtual machine.
 
-Ubuntu-based distros install from the stick and need no internet.
+Ubuntu- and Debian-based distros install from the stick and need no internet.
 
 ## What the installer does
 
-- **Ubuntu-based**: the disk gets a GPT partition table with a BIOS boot partition, an EFI system partition and an ext4 root. The installer copies the live system across, removes the live-only parts, and installs GRUB for UEFI (through Ubuntu's signed shim, so Secure Boot works) and for BIOS.
+- **Ubuntu- and Debian-based**: the same installer for both. The disk gets a GPT partition table with a BIOS boot partition, an EFI system partition and an ext4 root. The installer copies the live system across, removes the live-only parts (casper on Ubuntu, live-boot and live-config on Debian), and installs GRUB for UEFI (through the base's own signed shim, so Secure Boot works) and for BIOS.
 - **Fedora-based**: bootc lays out the disk (BIOS boot, EFI and an xfs root) and installs the image, with GRUB through Fedora's signed shim for UEFI with Secure Boot and for BIOS. The live session's Flatpak apps are copied over, and on the first start a service creates your user before the login screen appears.
 
-Either way, the installed system starts with or without Secure Boot, on UEFI and on older BIOS computers. It has your apps, extras and settings, and no installer icon. No Ubuntu or Fedora welcome wizard opens at first login. Every build tests all this in a virtual machine: see [What a build checks](/help/build-checks/#4-the-install-test).
+Either way, the installed system starts with or without Secure Boot, on UEFI and on older BIOS computers. It has your apps, extras and settings, and no installer icon. No welcome wizard of the base's own opens at first login. Every build tests all this in a virtual machine: see [What a build checks](/help/build-checks/#4-the-install-test).
 
 ## After installing
 
@@ -81,9 +81,9 @@ A system installed from the stick with a build from before linuxlive 0.9.7 names
 sudo unshare -m sh -c 'mount -o remount,rw /sysroot && bootc switch --mutate-in-place --transport containers-storage localhost/linuxlive/<id>:installed'
 ```
 
-### Updates on Ubuntu
+### Updates on Ubuntu and Debian
 
-An Ubuntu-based install keeps Ubuntu's own identity for its package tools (`ID` and `VERSION_ID` in os-release stay Ubuntu's), so it updates with Ubuntu's usual tools:
+An Ubuntu- or Debian-based install keeps its base's own identity for its package tools (`ID` and `VERSION_ID` in os-release stay Ubuntu's or Debian's), so it updates with apt, as any Ubuntu or Debian does:
 
 ```bash
 sudo apt update && sudo apt upgrade
