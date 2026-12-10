@@ -53,7 +53,7 @@ concurrency:
 
 jobs:
   build:
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.10.0
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.10.1
     with:
       spec: linuxlive.yaml
       publish-image: true
@@ -79,11 +79,11 @@ The template's one job calls the pipeline's reusable workflow, [.github/workflow
 | `publish-image` | boolean | `false` | Fedora bases: publish the system image to your repository's packages on ghcr.io. See [Fedora: publish-image](#fedora-publish-image). Ubuntu bases ignore it. |
 | `iso-retention-days` | number | `7` | Days GitHub keeps the ISO artifact. |
 | `linuxlive-repository` | string | `Eric-Ness/linuxlive` | Where the pipeline is checked out from. Change it only to test a fork of linuxlive. |
-| `linuxlive-ref` | string | `v0.10.0` | Pipeline version to build with: a tag, branch or commit. Its default is the release the workflow file belongs to. |
+| `linuxlive-ref` | string | `v0.10.1` | Pipeline version to build with: a tag, branch or commit. Its default is the release the workflow file belongs to. |
 
 ### Pin a release
 
-The `@v0.10.0` after `build.yml` picks the release of linuxlive to build with. It fixes both the workflow and the pipeline it runs, because `linuxlive-ref` defaults to the same tag, so a build stays the same until you change it. To move to a newer release, change the tag in `.github/workflows/build.yml` and commit. The [Changelog](/changelog/) lists what each release added.
+The `@v0.10.1` after `build.yml` picks the release of linuxlive to build with. It fixes both the workflow and the pipeline it runs, because `linuxlive-ref` defaults to the same tag, so a build stays the same until you change it. To move to a newer release, change the tag in `.github/workflows/build.yml` and commit. The [Changelog](/changelog/) lists what each release added.
 
 A spec can only use fields its pipeline release knows. A spec with `settings.dock` needs v0.9.0 or later, for example; an older release rejects it with `Additional properties are not allowed ('dock' was unexpected)`. The [reference](/spec/reference/) gives the release each field arrived in.
 
@@ -98,7 +98,7 @@ jobs:
       fail-fast: false
       matrix:
         spec: [kiosk.yaml, classroom.yaml]
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.10.0
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.10.1
     with:
       spec: ${{ matrix.spec }}
 ```

@@ -1,9 +1,17 @@
 ---
 title: Changelog
-description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.10.0, newest first.
+description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.10.1, newest first.
 ---
 
 These are the releases of the open-source build pipeline, [Eric-Ness/linuxlive](https://github.com/Eric-Ness/linuxlive), that linuxlive.com and the template build with. A distro repository builds with the release named in its `.github/workflows/build.yml`; see [Pin a release](/spec/github-actions/#pin-a-release). Dates are when each release was tagged.
+
+## v0.10.1 (9 December 2026)
+
+Fixes found by booting the Debian ISOs in VirtualBox:
+
+- **A Debian distro's boot splash shows its own logo.** With GNOME, Debian's `desktop-base` package made the splash show Debian's logo instead of the distro's. linuxlive now puts the distro's logo back, and the build checks the logo the splash will draw, on the live system and on an installed one.
+- **Shutting down from a CD or DVD no longer hangs for about 90 seconds.** Debian's live system ejected the disc and then waited for Enter behind the splash. The disc still ejects, without the prompt. USB sticks were never affected; neither are Ubuntu and Fedora.
+- **Installed Debian systems start with the boot splash** instead of scrolling text: the installer adds `splash` to the kernel command line, which Debian leaves out by default.
 
 ## v0.10.0 (9 December 2026)
 

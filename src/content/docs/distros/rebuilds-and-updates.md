@@ -61,13 +61,13 @@ Your repository's workflow builds with one fixed release of linuxlive, named in 
 ```yaml
 jobs:
   build:
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.10.0
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.10.1
     with:
       spec: linuxlive.yaml
       publish-image: true
 ```
 
-The `@v0.10.0` at the end is the release. A monthly rebuild uses the same release every time, so your distro never changes under you. New releases bring new features and fixes, listed in the [changelog](/changelog/) and on [linuxlive's releases page](https://github.com/Eric-Ness/linuxlive/releases). To use one, the pin has to move.
+The `@v0.10.1` at the end is the release. A monthly rebuild uses the same release every time, so your distro never changes under you. New releases bring new features and fixes, listed in the [changelog](/changelog/) and on [linuxlive's releases page](https://github.com/Eric-Ness/linuxlive/releases). To use one, the pin has to move.
 
 ### From My distros
 
