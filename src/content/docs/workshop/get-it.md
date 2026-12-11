@@ -118,6 +118,12 @@ Allow pop-ups for linuxlive.com and press the button again. If you close the win
 
 If the builder is full, you see "linuxlive.com is building as many distros as it can right now. Try again in a few minutes."
 
+## Share it in the Library
+
+**Share it in the Library** sends your distro to the [Library](/distros/library/), where anyone can download it. It signs you in with GitHub in a pop-up, then opens a short form: the distro's name in the Library, a line and a few sentences about it, where the art comes from, an optional website and a licence. **Open the pull request** sends the spec and art you chose here, with no repository of your own. The Library builds and boot-tests it, about 30 minutes (longer for Fedora), and a maintainer reviews it before it is published. See [Submitting your distro](/distros/library/#submitting-your-distro).
+
+A finished **Build it for me** build can be shared the same way from its [build page](/distros/build-page/).
+
 ## Save (when editing)
 
 When you open a distro from [My distros](/distros/my-distros/) with **Edit the spec**, the Workshop is editing that repository. **Get it** then shows **Save** instead of **Build it in my GitHub** and **Build it for me**. The button names the version and repository, for example "Save version 0.2 to you/my-distro".

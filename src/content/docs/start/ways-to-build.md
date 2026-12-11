@@ -21,7 +21,7 @@ On the Workshop's last step, **Get it**, you see **Build it for me**, **Build it
 | ARM ISO for Apple-silicon Macs | Not built | Built if you ask for it | Built if you ask for it | See [Building locally](/spec/building-locally/) |
 | Rebuilt every month | No | Yes | Yes | Up to you |
 | On [My distros](/distros/my-distros/) | Under "Built for you" | Yes, with all its actions | Yes, once the linuxlive-com app can reach the repository | No |
-| Into the Library | Make it in your GitHub first | From My distros | From My distros, or by pull request | By pull request |
+| Into the Library | From its build page, or the Workshop | From My distros, or the Workshop | From My distros, the Workshop, or by pull request | From the Workshop, or by pull request |
 
 ## Build it for me
 
@@ -37,7 +37,7 @@ linuxlive.com builds the distro on its own server. Choose **Build it for me**, s
 
 The button shows only while linuxlive.com has its builder switched on.
 
-To keep a distro for good, change it later, have it rebuilt every month or share it in the Library, make it in your own GitHub with the same choices.
+To keep a distro for good, share it in the Library from its build page: the Library keeps it and rebuilds it every month. To change it later or rebuild it when you choose, make it in your own GitHub with the same choices.
 
 ## Build it in my GitHub
 

@@ -45,7 +45,7 @@ If the page says "Built. The download is being published; this page shows it in 
 
 30 days from the moment you started the build. The date is on the page ("Kept until ..."). Then the ISO, its files and the page are deleted, and the link answers "No such build. Builds are kept for 30 days."
 
-A Build it for me build is never rebuilt, so it does not get newer packages. The "Keep it for good" box on the page says what to do instead: make the same distro with **Build it in my GitHub**. That keeps it in your own repository, rebuilds it every month, and lets you change it and share it in the Library. See [Ways to build](/start/ways-to-build/).
+A Build it for me build is never rebuilt, so it does not get newer packages. The "Keep it for good" box on the page says what to do instead. For the person who started the build, it offers **Share it in the Library**: the Library keeps the distro, rebuilds it every month and lists it for anyone, once a maintainer has reviewed it (see [Submitting your distro](/distros/library/#submitting-your-distro)). Or make the same distro with **Build it in my GitHub**, which keeps it in your own repository, rebuilds it every month, and lets you change it. See [Ways to build](/start/ways-to-build/).
 
 ## When it fails
 

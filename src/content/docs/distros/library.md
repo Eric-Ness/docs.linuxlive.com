@@ -54,11 +54,16 @@ You can also copy the spec from the page and paste it into your own copy of the 
 
 ## Submitting your distro
 
-First make the distro in your own GitHub, with **Build it in my GitHub** or the template, and get a green build. A **Build it for me** build cannot go into the Library directly.
+You need a GitHub account, so the Library knows who made the distro, but no repository or build of your own: the Library builds and boot-tests every submission itself. There are four ways in:
 
-### From My distros
+- **From the Workshop.** At the end, choose **Share it in the Library**. It sends the spec and art you chose there.
+- **From a finished build.** On the page of a **Build it for me** build of yours, under **Keep it for good**, choose **Share it in the Library**. It sends that build's spec and art.
+- **From My distros**, for a distro in your own GitHub whose latest build passed: **Submit to the Library**.
+- **By pull request**, which you open yourself (below).
 
-On [My distros](/distros/my-distros/), a distro whose latest build passed has **Submit to the Library**. It opens a short form:
+### The form
+
+The first three open the same short form:
 
 | Field | Limit | What to write |
 | --- | --- | --- |
@@ -68,9 +73,9 @@ On [My distros](/distros/my-distros/), a distro whose latest build passed has **
 | Website (optional) | 200 characters | Your distro's own site, `https://` only |
 | Licence for the spec and art | One of five | CC0 1.0, MIT No Attribution, MIT, CC BY 4.0 or CC BY-SA 4.0 |
 
-The name comes from your spec and the author is your GitHub login. Choose **Open the pull request**. linuxlive.com copies your spec, its wallpaper and logo, and your `scripts/` and `files/` folders into a new folder named after your repository, writes the listing from the form, and opens the pull request from a fork of the Library in your account. Forking can take half a minute.
+From the Workshop and a build's page the form also asks for **Its name in the Library**, the distro's address there (`linuxlive.com/library/<name>/`), suggested from its name. From My distros the repository's name is the address. Either way it must be 3 to 40 lowercase letters, digits and dashes; `lawn-darts-linux`, `testos` and `index` are taken, and so is any name another author has in the Library. When the wallpaper and logo are the Workshop's placeholders, the credits start filled in.
 
-The repository's name becomes the distro's address in the Library, so it must be 3 to 40 lowercase letters, digits and dashes. `lawn-darts-linux`, `testos` and `index` are taken.
+The distro's name comes from your spec and the author is your GitHub login. Choose **Open the pull request**. linuxlive.com puts your spec, its wallpaper and logo, a boot splash, and the scripts and files it names into a new folder, writes the listing from the form, and opens the pull request for you on a branch `submit/<your-login>/<name>` in the Library. The pull request mentions you, so GitHub tells you about the review. You may have three submissions waiting for review at once; sending the same distro again updates its pull request.
 
 Afterwards the card shows **Waiting for review**. When your repository has a newer version than the Library's copy, the button reads **Send 0.3 to the Library**; while a pull request is open it reads **Update pull request #12**, and sending again updates it.
 
@@ -120,7 +125,7 @@ When a pull request opens, the Library's check runs in two parts.
 - the spec names art, a splash, a script or a file that is not in the folder
 - a listing field is missing, empty or too long, or the listing has a field it does not know
 - the licence is not one of the five above, or the website is not an `https://` address on a domain name
-- the listing's `author` is not the GitHub account that opened the pull request
+- the listing's `author` is not the GitHub account that opened the pull request (for a pull request linuxlive.com opened for you, the login in its branch name, `submit/<login>/<name>`)
 
 A failure lists each problem, for example "listing.yaml: author is 'someone', but the pull request is by 'you'".
 
@@ -134,7 +139,7 @@ A distro with code of its own, `scripts` or `repos` in its spec, gets a closer r
 
 ## After the merge
 
-Merging builds the distro again, boot-tests it, and uploads the ISO, its checksum and its package list to downloads.linuxlive.com. Its Library page appears with linuxlive.com's next hourly update. My distros shows the steps in between: "Version 0.2 is in the Library, and its ISO is being built and boot-tested now."
+Merging builds the distro again, boot-tests it, and uploads the ISO, its checksum and its package list to downloads.linuxlive.com. Its Library page appears once linuxlive.com has imported the new build: it looks for one every 10 minutes, so usually within half an hour of the merge. My distros shows the steps in between: "Version 0.2 is in the Library, and its ISO is being built and boot-tested now."
 
 From then on:
 
