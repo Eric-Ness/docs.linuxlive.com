@@ -22,6 +22,20 @@ linuxlive.com keeps your address to sign you in and emails you when one of your 
 
 To see your repositories, linuxlive.com also needs the **linuxlive-com** GitHub app installed on them. If you made a distro with **Build it in my GitHub**, you installed it then. If not, the page says "You have not installed the linuxlive-com app yet" and offers **Install the app on GitHub**. The app reaches only the repositories you choose when you install it.
 
+### Emails from linuxlive.com
+
+Every email comes from **hello@notify.linuxlive.com**, with the orange `>_` linuxlive logo at the top, a heading, and one orange button. Each also carries a plain-text copy with the same link, for mail apps that show no pictures.
+
+| Subject | When | The button |
+|---|---|---|
+| Sign in to linuxlive.com | You asked for a sign-in link | **Sign in to linuxlive.com**, which works once, for 20 minutes |
+| *Name* is ready to download | A **Build it for me** build passed its tests | **Get the ISO**, on your build's page |
+| *Name* did not build | A build stopped before it finished | **See what happened**: the step that failed and the build log |
+| Your distro is in the linuxlive Library | A reviewer merged a distro you shared | **See its page** in the Library |
+| Your Library submission was closed | A reviewer closed it without adding it | **Read the review** on the pull request |
+
+The buttons go only to `linuxlive.com` or, for a review, to `github.com/Eric-Ness/linuxlive-library`. linuxlive.com never asks for a password, payment or anything else by email; an email that does is not from it. If you did not ask for a sign-in link, ignore it: nobody can sign in without opening it.
+
 ## Which distros show
 
 The page looks at the repositories the app can reach, most recently pushed first. It opens the 30 you pushed to most recently. Any of them with a `linuxlive.yaml` at the top of its main branch is a distro and gets a card.
