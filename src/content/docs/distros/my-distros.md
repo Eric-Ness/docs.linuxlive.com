@@ -7,7 +7,18 @@ description: "The My distros page on linuxlive.com: signing in, which repositori
 
 ## Signing in
 
-Choose **Sign in with GitHub**. linuxlive.com asks GitHub only who you are, and keeps nothing but a sign-in cookie. A sign-in lasts up to 30 days. **Sign out** is at the bottom of the page.
+Choose **Sign in**. The sign-in page offers two ways:
+
+- **Continue with GitHub.** linuxlive.com asks GitHub only who you are, and keeps nothing but a sign-in cookie. Everything on linuxlive.com works with it.
+- **Email me a sign-in link**, for people without a GitHub account. Type your address and open the link in the email. It works once, for 20 minutes, and asks you to press **Sign in** to finish. The first time, you also choose your name, shown as `~yourname` on distros you share. It cannot be changed later, and nobody else can ever have it. If you started in a pop-up, the pop-up carries on by itself once you have signed in.
+
+A sign-in lasts up to 30 days. **Sign out** is at the bottom of the page.
+
+### Signed in with email
+
+An email account can build with **Build it for me**, share in the Library, and like distros. It has no GitHub repositories, so My distros shows only **Built for you**, the builds linuxlive.com made for you. Anything that works on a repository (**Build it in my GitHub**, editing, updating, deleting) needs GitHub, and says "This needs a GitHub account" if you try it.
+
+linuxlive.com keeps your address to sign you in and emails you when one of your builds finishes, and when a reviewer merges or closes a distro you shared. Nothing else is sent. **Delete my account** at the bottom of the page forgets your address and signs you out once you type your name to confirm. Distros of yours already in the Library stay there under your name, which nobody can take afterwards; write to abuse@linuxlive.com to have one removed.
 
 To see your repositories, linuxlive.com also needs the **linuxlive-com** GitHub app installed on them. If you made a distro with **Build it in my GitHub**, you installed it then. If not, the page says "You have not installed the linuxlive-com app yet" and offers **Install the app on GitHub**. The app reaches only the repositories you choose when you install it.
 

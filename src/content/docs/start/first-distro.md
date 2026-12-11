@@ -28,7 +28,7 @@ The last step, **Get it**, sums up your choices and offers the ways to build. If
 
 For a first distro, choose one of these:
 
-- **Build it for me**: linuxlive.com builds it. Sign in with GitHub in the window that opens. You land on your build's page, which shows the progress and then a **Download ISO** button. The download is kept for 30 days. See [The build page](/distros/build-page/).
+- **Build it for me**: linuxlive.com builds it. Sign in in the window that opens, with GitHub or your email address. You land on your build's page, which shows the progress and then a **Download ISO** button. The download is kept for 30 days. See [The build page](/distros/build-page/).
 - **Build it in my GitHub**: linuxlive.com puts your distro in a new public repository of yours, and GitHub builds it, free. The first time, GitHub asks you to install the linuxlive-com app. When the build is done, open the run on GitHub and download the ISO under **Artifacts**. Your distro then shows on [My distros](/distros/my-distros/), where you can change it later.
 
 **Download the kit (.zip)** gives you the files to build yourself instead. [Get it](/workshop/get-it/) explains all three, and [Ways to build](/start/ways-to-build/) compares them.

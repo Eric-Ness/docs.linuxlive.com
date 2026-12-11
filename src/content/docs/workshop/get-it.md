@@ -70,7 +70,7 @@ The steps show in a box under the buttons. The first time, there are a few more 
 
 ### 1. Sign in
 
-If you are not signed in, a window opens: "Sign in with GitHub in the window that opened." Sign in there. The window closes itself and the Workshop carries on.
+If you are not signed in, a window opens: "Sign in with GitHub in the window that opened." Sign in there. The window closes itself and the Workshop carries on. **Build it in my GitHub** needs a GitHub account; the other two buttons also take an email address (below).
 
 ### 2. Install the linuxlive-com app
 
@@ -109,7 +109,7 @@ Allow pop-ups for linuxlive.com and press the button again. If you close the win
 
 **Build it for me** builds your distro on linuxlive.com's own builder, so you do not need a repository.
 
-- **Sign in.** It signs you in with GitHub in a pop-up. Here linuxlive.com "only asks who you are".
+- **Sign in.** A pop-up offers GitHub or your email address. With email, open the link linuxlive.com sends you, then press **Sign in**; the pop-up carries on by itself. See [Signing in](/distros/my-distros/#signing-in).
 - **About 15 minutes, 45 for Fedora.** That is the Workshop's estimate, for Ubuntu and Debian alike. You are taken to your build's page, which shows its progress step by step. See [The build page](/distros/build-page/).
 - **In public.** Everything about the build is public, the ISO included.
 - **Kept for 30 days.** You get a download link, kept for 30 days. After that the build is deleted ("No such build. Builds are kept for 30 days.").
@@ -120,7 +120,7 @@ If the builder is full, you see "linuxlive.com is building as many distros as it
 
 ## Share it in the Library
 
-**Share it in the Library** sends your distro to the [Library](/distros/library/), where anyone can download it. It signs you in with GitHub in a pop-up, then opens a short form: the distro's name in the Library, a line and a few sentences about it, where the art comes from, an optional website and a licence. **Open the pull request** sends the spec and art you chose here, with no repository of your own. The Library builds and boot-tests it, about 30 minutes (longer for Fedora), and a maintainer reviews it before it is published. See [Submitting your distro](/distros/library/#submitting-your-distro).
+**Share it in the Library** sends your distro to the [Library](/distros/library/), where anyone can download it. It signs you in with GitHub or your email address in a pop-up, then opens a short form: the distro's name in the Library, a line and a few sentences about it, where the art comes from, an optional website and a licence. **Open the pull request** sends the spec and art you chose here, with no repository of your own. The Library builds and boot-tests it, about 30 minutes (longer for Fedora), and a maintainer reviews it before it is published. See [Submitting your distro](/distros/library/#submitting-your-distro).
 
 A finished **Build it for me** build can be shared the same way from its [build page](/distros/build-page/).
 

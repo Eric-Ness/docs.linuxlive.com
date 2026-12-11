@@ -42,7 +42,7 @@ Then try it: [VirtualBox](/help/virtualbox/), [USB stick](/help/usb-stick/).
 
 ## Likes and download counts
 
-A distro's page shows how many times it was downloaded and how many likes it has. To like a distro, choose **Like** and sign in with GitHub; each GitHub account can like a distro once. The Library's **Popular** sort uses these counts.
+A distro's page shows how many times it was downloaded and how many likes it has. To like a distro, choose **Like** and sign in, with GitHub or your email address; each account can like a distro once. The Library's **Popular** sort uses these counts.
 
 Downloads are counted without cookies and without storing addresses. Resumed downloads, crawlers and headless browsers are not counted.
 
@@ -54,7 +54,7 @@ You can also copy the spec from the page and paste it into your own copy of the 
 
 ## Submitting your distro
 
-You need a GitHub account, so the Library knows who made the distro, but no repository or build of your own: the Library builds and boot-tests every submission itself. There are four ways in:
+You need to sign in, so the Library knows who made the distro, but no repository or build of your own: the Library builds and boot-tests every submission itself. A GitHub account works for all four ways in. Without one, sign in with your email address and use the first two; the Library then names you `~yourname`, a name no GitHub login can have, and linuxlive.com emails you when your distro is merged or closed. There are four ways in:
 
 - **From the Workshop.** At the end, choose **Share it in the Library**. It sends the spec and art you chose there.
 - **From a finished build.** On the page of a **Build it for me** build of yours, under **Keep it for good**, choose **Share it in the Library**. It sends that build's spec and art.
@@ -75,7 +75,7 @@ The first three open the same short form:
 
 From the Workshop and a build's page the form also asks for **Its name in the Library**, the distro's address there (`linuxlive.com/library/<name>/`), suggested from its name. From My distros the repository's name is the address. Either way it must be 3 to 40 lowercase letters, digits and dashes; `lawn-darts-linux`, `testos` and `index` are taken, and so is any name another author has in the Library. When the wallpaper and logo are the Workshop's placeholders, the credits start filled in.
 
-The distro's name comes from your spec and the author is your GitHub login. Choose **Open the pull request**. linuxlive.com puts your spec, its wallpaper and logo, a boot splash, and the scripts and files it names into a new folder, writes the listing from the form, and opens the pull request for you on a branch `submit/<your-login>/<name>` in the Library. The pull request mentions you, so GitHub tells you about the review. You may have three submissions waiting for review at once; sending the same distro again updates its pull request.
+The distro's name comes from your spec and the author is your GitHub login, or `~yourname` if you signed in with email. Choose **Open the pull request**. linuxlive.com puts your spec, its wallpaper and logo, a boot splash, and the scripts and files it names into a new folder, writes the listing from the form, and opens the pull request for you on a branch `submit/<your-login>/<name>` in the Library (`member/<yourname>/<name>` with an email account). The pull request mentions you, so GitHub tells you about the review; with an email account, linuxlive.com emails you instead when it is merged or closed. You may have three submissions waiting for review at once; sending the same distro again updates its pull request.
 
 Afterwards the card shows **Waiting for review**. When your repository has a newer version than the Library's copy, the button reads **Send 0.3 to the Library**; while a pull request is open it reads **Update pull request #12**, and sending again updates it.
 
@@ -125,7 +125,7 @@ When a pull request opens, the Library's check runs in two parts.
 - the spec names art, a splash, a script or a file that is not in the folder
 - a listing field is missing, empty or too long, or the listing has a field it does not know
 - the licence is not one of the five above, or the website is not an `https://` address on a domain name
-- the listing's `author` is not the GitHub account that opened the pull request (for a pull request linuxlive.com opened for you, the login in its branch name, `submit/<login>/<name>`)
+- the listing's `author` is not the GitHub account that opened the pull request (for a pull request linuxlive.com opened for you, the login in its branch name, `submit/<login>/<name>`, or `~<name>` for `member/<name>/<distro>`)
 
 A failure lists each problem, for example "listing.yaml: author is 'someone', but the pull request is by 'you'".
 
@@ -148,7 +148,7 @@ From then on:
 
 ## Removing a distro
 
-- **Your own.** Open a pull request deleting its folder, or write to abuse@linuxlive.com. Deleting the repository from [My distros](/distros/my-distros/) opens that pull request for you.
+- **Your own.** Open a pull request deleting its folder, or write to abuse@linuxlive.com (the only way for a distro shared with an email account). Deleting the repository from [My distros](/distros/my-distros/) opens that pull request for you.
 - **Someone else's.** To report a distro that breaks the rules, or art or a trademark that is yours, write to abuse@linuxlive.com with the distro's page address and what is wrong. See [Rules and reporting](https://linuxlive.com/policy/).
 
 A distro that breaks the rules is removed: its folder is deleted from the repository, which deletes its ISOs, and its page goes with the next update of the site.

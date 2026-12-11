@@ -25,7 +25,7 @@ On the Workshop's last step, **Get it**, you see **Build it for me**, **Build it
 
 ## Build it for me
 
-linuxlive.com builds the distro on its own server. Choose **Build it for me**, sign in with GitHub in the window that opens, and you are taken to your build's page. It shows each step as it runs, then a download with its checksum. See [The build page](/distros/build-page/).
+linuxlive.com builds the distro on its own server. Choose **Build it for me**, sign in in the window that opens (GitHub or your email address), and you are taken to your build's page. It shows each step as it runs, then a download with its checksum. See [The build page](/distros/build-page/).
 
 - **Everything is public.** Anyone with the link can see the build page and download the ISO.
 - **One build at a time.** The server builds one distro at a time, so yours may wait for a build machine first. A build that waits 12 hours without starting is given up: "no build machine was free; start it again".
