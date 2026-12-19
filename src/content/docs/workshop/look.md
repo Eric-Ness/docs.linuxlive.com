@@ -1,9 +1,9 @@
 ---
 title: Look
-description: Your distro's name, version, accent colour, wallpaper, logo and boot splash, and the rules each must meet.
+description: Your distro's name, version, accent colour, wallpaper, logo and boot splash, the rules each must meet, and the styles Cinnamon can wear.
 ---
 
-The fourth step is headed "Make it yours". It holds the name and version, the accent colour, and three uploads: wallpaper, logo and an optional boot splash.
+The fourth step is headed "Make it yours". It holds the name and version, the accent colour, and three uploads: wallpaper, logo and an optional boot splash. On Cinnamon it also holds the [styles](#styles-on-cinnamon).
 
 ![The Look step with the name Lawn Darts Linux, a green accent, and a wallpaper and logo chosen; the preview shows the lawn wallpaper and the logo](../../../assets/shots/workshop-look.png)
 
@@ -53,9 +53,42 @@ What happens to the colour depends on the desktop, and the help under the swatch
 | --- | --- |
 | GNOME | GNOME has nine accent colours of its own (blue, teal, green, yellow, orange, red, pink, purple and slate) and uses the nearest. The help names it, for example "uses the nearest: Orange." Greys and very dark colours become Slate. |
 | KDE Plasma | Uses this exact colour. |
-| Cinnamon | Has no accent colour setting, so its theme keeps its own colours. |
+| Cinnamon | A style uses this exact colour. Plain Cinnamon has no accent colour setting, so its theme keeps its own colours. |
 
 Until you upload a wallpaper, the preview draws its stripes in your accent colour.
+
+## Styles on Cinnamon
+
+With the Cinnamon desktop, the Look step also offers five styles. A style is a whole look: the bar, the menu, windows, fonts, icons and folders, and a welcome window that opens at login.
+
+![The styles on the Look step, with Atlas picked and a drawing of the desktop beside the choices](../../../assets/shots/workshop-styles.png)
+
+| Style | What it is like |
+| --- | --- |
+| Paper | Square white sheets and one mark of colour |
+| Atlas | Coloured title bars and a banner menu |
+| Playful | Round and bright, with a floating bar |
+| Typewritten | Thin lines and a numbered menu |
+| Workbench | A bar down the side and a tall menu |
+| Plain Cinnamon | The desktop as Cinnamon makes it |
+
+New distros start on Paper. On GNOME and KDE Plasma the step says "Styles need the Cinnamon desktop" and offers a **Switch to Cinnamon** button.
+
+### Change a style
+
+Every style can be changed, and the drawing beside the choices follows:
+
+- **Colours:** keep the style's own, pick a ready-made set, choose **Match my wallpaper**, or set the windows, text, main, accent and bar colours one by one
+- **Bar:** bottom, centred, floating, top or side
+- **Menu:** grid, banner, list or full height
+- **Corners:** from square to very round
+- **Fonts, icons and details:** two fonts, app icons, folders, title bars, the mark on the window in use, and the line under the name in the banner menu
+
+Windows are always light. If you pick text that is hard to read on them, the Workshop says so and offers **Make it readable**. Debian does not have the IBM Plex fonts, so there the Workshop uses the nearest one and tells you.
+
+The drawing is close, not exact. **Real screenshot** shows the style photographed on a running desktop, in its own colours.
+
+A distro you made before styles existed opens as Plain Cinnamon, so a new version does not change its look unless you pick a style.
 
 ## Wallpaper
 

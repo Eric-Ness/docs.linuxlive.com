@@ -100,6 +100,8 @@ In GitHub the arm64 job is called `build arm64`, and its artifacts and image nam
 | `branding.logo` | string (path) | yes | | square PNG of exactly 128, 256 or 512 pixels | v0.1.0 |
 | `branding.accent_color` | string | no | the desktop's own | pattern `^#[0-9a-fA-F]{6}$` | v0.1.0 |
 | `branding.splash` | mapping | no | logo over a spinner | see [branding.splash](#brandingsplash) | v0.9.0 |
+| `branding.look` | string | no | `upstream` | `upstream` or `linuxlive`; `linuxlive` needs `desktop: cinnamon` | v0.11.0 |
+| `branding.style` | mapping | no | the `sheet` start | needs `look: linuxlive`; see [branding.style](#brandingstyle) | v0.11.0 |
 
 ### wallpaper
 
@@ -119,9 +121,46 @@ The highlight colour, as `#rrggbb`. Quote it, because YAML treats an unquoted `#
 | --- | --- |
 | KDE Plasma | Uses the colour exactly. |
 | GNOME | Picks the nearest of GNOME's named accent colours (blue, teal, green, yellow, orange, red, pink, purple, or slate for greys and dark colours). |
-| Cinnamon | Ignored: Cinnamon has no accent setting; its theme fixes the colours. |
+| Cinnamon | Ignored with Cinnamon's own look, which has no accent setting. With `look: linuxlive` it is the style's accent: where you are, and what is on. |
 
 On Ubuntu it also colours the text-mode boot splash.
+
+### branding.style
+
+With `look: linuxlive`, a style decides how the whole Cinnamon desktop looks. Name a start, then change any part of it. This is experimental: see [Known limits](/help/known-limits/#the-live-system).
+
+```yaml
+desktop: cinnamon
+branding:
+  wallpaper: assets/wallpaper.png
+  logo: assets/logo.png
+  accent_color: "#b9822f"
+  look: linuxlive
+  style:
+    start: chart
+    corners: square
+    colors:
+      main: "#12485a"
+```
+
+| Field | Values | What it sets |
+| --- | --- | --- |
+| `start` | `sheet`, `chart`, `playful`, `printout`, `console` | The style everything else starts from. The Workshop calls them Paper, Atlas, Playful, Typewritten and Workbench. |
+| `colors.paper` | a light colour | Windows and menus |
+| `colors.ink` | a dark colour | Words and lines |
+| `colors.main` | any colour | Coloured title bars, selections and folders |
+| `colors.bar` | any colour | The panel |
+| `corners` | `square`, `soft`, `round`, `very-round` | Windows, menus and buttons |
+| `layout` | `bottom`, `centred`, `floating`, `top`, `side` | Where the panel sits |
+| `menu` | `tiles`, `banner`, `list`, `rail` | How the menu is laid out |
+| `title_bar` | `paper`, `main` | Plain title bars, or ones in the main colour |
+| `mark` | `tab`, `rule`, `line`, `none` | What marks the window in use |
+| `font`, `title_font` | `inter`, `lato`, `comfortaa`, `plex-sans`, `plex-serif`, `plex-mono`, `jetbrains-mono` | The typefaces |
+| `icons` | `line`, `round`, `tile` | The desktop's own app icons |
+| `folders` | `sheet`, `chart`, `solid`, `numbered`, `tint` | Folder icons |
+| `greeting` | text, at most 40 characters | The line under the name in the `banner` menu |
+
+Colours are `#rrggbb`, quoted. `validate` refuses a `paper` too dark for the light windows, and an `ink` that is hard to read on it. Debian has no IBM Plex, so the three `plex` fonts are refused there; use `inter`, `lato` or `jetbrains-mono`.
 
 ### branding.splash
 

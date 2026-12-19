@@ -186,7 +186,7 @@ Some problems come and go and are not caused by your spec:
 
 - **An SELinux denial on Fedora**: early in the boot, systemd reading a socket opened before the security policy loaded. It was logged in 3 of 7 green Fedora KDE runs up to 2026-10-11, and in one boot out of six kept Fedora Cinnamon runs. It looks like a harmless race but is not confirmed. The verifier does not fail on it.
 - **`plymouth-start.service` failed on Fedora Cinnamon**: reported once, not in the runs since. The cause is not known. If it comes back, the "no failed services" check fails, and the line includes the service's log. Run the build again.
-- **Cinnamon on Ubuntu crashed at login**: seen in two runs, intermittently, cause unknown. The "shell until the end" check fails and says how long after login it crashed. Run the build again.
+- **Cinnamon crashed soon after login**: seen now and then on Ubuntu and once on Debian. It comes from the software graphics of the test's virtual machine. The "shell until the end" check fails and says how long after login it crashed. Run the build again.
 
 If one of these fails your build, run it again. If it keeps failing the same way, report it at github.com/Eric-Ness/linuxlive/issues with a link to the run.
 

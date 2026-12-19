@@ -16,7 +16,7 @@ The steps run across the top of the Workshop. Click any of them to jump straight
 | 1. Base | Ubuntu, Fedora or Debian, and whether to build for ARM too | [Base](/workshop/base/) |
 | 2. Desktop | GNOME, KDE Plasma or Cinnamon | [Desktop](/workshop/desktop/) |
 | 3. Apps | Bundles, single apps, and any app from Flathub | [Apps](/workshop/apps/) |
-| 4. Look | Name, version, accent colour, wallpaper, logo, boot splash | [Look](/workshop/look/) |
+| 4. Look | Name, version, accent colour, wallpaper, logo, boot splash, and a style on Cinnamon | [Look](/workshop/look/) |
 | 5. Settings | Language, keyboard, time zone, the dock, Firefox, kiosk mode and more (optional) | [Settings](/workshop/settings/) |
 | 6. Extras | Packages, scripts, files and code from GitHub (optional) | [Extras](/workshop/extras/) |
 | 7. Get it | A summary, then how you want it built | [Get it](/workshop/get-it/) |

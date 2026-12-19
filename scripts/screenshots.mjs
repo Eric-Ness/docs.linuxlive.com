@@ -50,6 +50,13 @@ if (existsSync(ART)) {
   await page.waitForFunction(() => document.querySelector('.desk-logo-img')?.complete && !document.querySelector('.desk-logo-img').hidden);
 }
 await shot('workshop-look', wizard);
+// Cinnamon's styles, then back to GNOME for the steps after it.
+await wizard.locator('[data-look="needs-cinnamon"] button').click();
+await wizard.locator('[data-start="chart"]').click();
+await page.waitForLoadState('networkidle');
+await shot('workshop-styles', wizard);
+await step('Desktop');
+await wizard.locator('[data-choice="desktop"][data-value="gnome"]').click();
 
 await step('Settings');
 await page.selectOption('#wz-language', { index: 5 });
