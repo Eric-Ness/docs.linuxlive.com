@@ -11,7 +11,7 @@ The second step asks "Which desktop?". The desktop is what people see and use: t
 | --- | --- | --- | --- |
 | The Workshop says | A top bar and a dock. Clean and focused. | A taskbar and start menu. Familiar and configurable. | A classic panel and menu. Easy coming from Windows. |
 | File manager | Files | Dolphin | Nemo |
-| Accent colour | The nearest of GNOME's nine accent colours | Your exact colour | None: its theme keeps its own colours |
+| Accent colour | The nearest of GNOME's nine accent colours | Your exact colour | Your exact colour with a [style](/workshop/look/#styles-on-cinnamon); none with Plain Cinnamon |
 | Your logo shows | On the login screen | As the application launcher button | As the menu button |
 | Your wallpaper shows | Desktop and lock screen | Desktop, lock screen and login screen | Desktop, lock screen and login screen |
 
@@ -21,7 +21,7 @@ GNOME is picked when you open the Workshop.
 
 - **GNOME** suits people who like a tidy screen: one bar at the top and a dock of favourite apps.
 - **KDE Plasma** suits people who expect a Windows-style taskbar and like to change things.
-- **Cinnamon** suits people coming from Windows who want a plain panel and a start menu. It runs as an X11 session on every base.
+- **Cinnamon** suits people coming from Windows who want a plain panel and a start menu. It is also the one desktop with [styles](/workshop/look/#styles-on-cinnamon): five whole looks you can change. It runs as an X11 session on every base.
 
 You can change desktop at any time; your apps and art stay. The preview on the right switches layout as soon as you click, and the examples under **Hide from the menu** on the Settings step follow the desktop too.
 

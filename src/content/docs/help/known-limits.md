@@ -22,7 +22,8 @@ linuxlive is young. Everything below is known; there is no need to report it aga
 | **Persistence is Ubuntu and Debian only** | Fedora's live boot keeps changes only on a partition that something has made on the stick beforehand, and nothing does that for a written ISO. Fedora-based distros forget everything at shutdown. On Debian the stick needs at least 512 MiB free after the ISO, or nothing is saved. |
 | **Persistence needs a real stick** | A virtual machine starting from the ISO file has nowhere to save. See [Booting in VirtualBox](/help/virtualbox/). |
 | **No kernel choice** | Each base brings its own kernel, and hardware support is what that kernel provides. |
-| **Cinnamon has no accent colour** | Its theme fixes the colours. |
+| **Plain Cinnamon has no accent colour** | Its theme fixes the colours. With a [style](/workshop/look/#styles-on-cinnamon), Cinnamon uses yours. |
+| **Styles are Cinnamon only, and new** | Windows are always light; only the bar can be dark. The menu's added parts and the welcome window are in English, and the menu's lock, log-out and power buttons cannot be reached with the keyboard. Flathub apps keep their own look. |
 | **Big ISOs** | About 3 GB on Ubuntu and Debian and 4.5 GB on Fedora. The TestOS Fedora example (4.45 GiB) does not fit on a single-layer DVD (4.7 GB): use a USB stick. |
 | **A large initramfs on Fedora** | About 265 MB, because one image serves both live and installed starts. Boots take a little longer to load. |
 
@@ -51,6 +52,7 @@ linuxlive is young. Everything below is known; there is no need to report it aga
 | --- | --- | --- |
 | An occasional SELinux denial early in the boot: systemd reading a socket opened before the security policy loaded. It appeared in 3 of 7 green Fedora KDE runs up to 2026-10-11, and in one boot of six kept Fedora Cinnamon runs. | Fedora | None seen. It looks like a harmless race, but that is not confirmed. The build does not fail on it. |
 | `plymouth-start.service` was reported failed once, and not in the runs since. The cause is not known. | Fedora Cinnamon | None seen. A build now fails if it comes back. |
+| Cinnamon sometimes crashes soon after login where graphics run in software, as in most virtual machines, and offers to restart. In October 2026 it was about one start in eight on Ubuntu; it has been seen once on Debian. | Cinnamon, mostly in virtual machines | Choose **Yes** to restart Cinnamon. A build that meets it fails; run it again. |
 | On Ubuntu with GNOME, nothing accent-coloured is on screen in the test screenshots. | Ubuntu, GNOME | The accent colour is only checked in the built configuration, not on screen. |
 | downloads.linuxlive.com now and then ignores a request to resume a download (about one request in five) and sends the whole ISO again. | Library and Build it for me downloads | Downloads work, but a resumed download may start over. |
 | The boot splash shows as a text screen with the distro's name where early graphics are not available, or with **safe graphics**. | Some computers and virtual machines | Cosmetic. |

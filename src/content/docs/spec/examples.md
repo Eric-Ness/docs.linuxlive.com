@@ -1,9 +1,9 @@
 ---
 title: Examples
-description: The sixteen example specs in the pipeline's repository, what each one shows, and two of them in full.
+description: The example specs in the pipeline's repository, what each one shows, and two of them in full.
 ---
 
-The pipeline's repository has sixteen example specs in [examples/](https://github.com/Eric-Ness/linuxlive/tree/main/examples). CI builds and boots every one of them on each change to the pipeline, so each is a spec known to work at v0.10.0. Copy the one closest to what you want and change it.
+The pipeline's repository has twenty-three example specs in [examples/](https://github.com/Eric-Ness/linuxlive/tree/main/examples). CI builds and boots nineteen of them on each change to the pipeline, so those are known to work at v0.11.1. The other four show styles of the [look](/spec/reference/#brandingstyle). Copy the one closest to what you want and change it.
 
 Their art is in `examples/assets/`, so the paths in them start with `assets/`.
 
@@ -25,6 +25,13 @@ Their art is in `examples/assets/`, so the paths in them start with `assets/`.
 | `settings-debian.yaml` | Aula Linux | Debian 13 | GNOME | Every setting in Spanish on Debian, saving to the USB stick included |
 | `kiosk-debian.yaml` | Borne Linux | Debian 13 | GNOME underneath | The Firefox kiosk in French on Debian |
 | `macvm-debian.yaml` | TestOS ARM | Debian 13 | GNOME | The ARM-only ISO on Debian |
+| `look-ubuntu.yaml` | Lawn Darts Linux | Ubuntu 26.04 | Cinnamon | linuxlive's look, in the Paper style |
+| `look-debian.yaml` | Lawn Darts Linux | Debian 13 | Cinnamon | The same on Debian |
+| `look-fedora.yaml` | Lawn Darts Linux | Fedora 44 | Cinnamon | The same on Fedora |
+| `look-tikihead.yaml` | Tiki Head Linux | Ubuntu 26.04 | Cinnamon | The Atlas style (not in CI's standard run) |
+| `look-lawndarts.yaml` | Lawn Darts Linux | Ubuntu 26.04 | Cinnamon | The Playful style (not in CI's standard run) |
+| `look-numberstations.yaml` | Number Stations | Ubuntu 26.04 | Cinnamon | The Typewritten style (not in CI's standard run) |
+| `look-opensourceintel.yaml` | OpenSourceIntel Linux | Ubuntu 26.04 | Cinnamon | The Workbench style (not in CI's standard run) |
 
 CI publishes only the Ubuntu and Fedora TestOS and Lawn Darts ISOs, which linuxlive.com offers for download. The others, the Debian ones among them, exist to prove the settings, kiosk mode and ARM builds in running systems.
 

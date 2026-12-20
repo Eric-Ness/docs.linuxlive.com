@@ -57,7 +57,7 @@ A spec written by hand can say things the Workshop has no field for. When you op
 
 - **More than one script of a kind.** "It has 2 build scripts, and the Workshop holds one of each kind." Only the first is kept.
 - **File permissions other than 0644 or 0755.** "files/tool has permissions 0700, and the Workshop sets 0644 or 0755."
-- **Anything else that would come out different.** The Workshop checks by turning what it loaded back into a spec and comparing the two. Each difference is listed as "Saving it here would change …", naming one of: its name, its id, its version, its base, its desktop, its apps, its Flathub apps, the computers it is built for, its accent colour, its wallpaper, its logo, its boot splash, its packages, its files, its scripts, its GitHub code, its settings, its Firefox home page or bookmarks, its kiosk mode, or whether it saves to the USB stick.
+- **Anything else that would come out different.** The Workshop checks by turning what it loaded back into a spec and comparing the two. Each difference is listed as "Saving it here would change …", naming one of: its name, its id, its version, its base, its desktop, its apps, its Flathub apps, the computers it is built for, its accent colour, its style, its wallpaper, its logo, its boot splash, its packages, its files, its scripts, its GitHub code, its settings, its Firefox home page or bookmarks, its kiosk mode, or whether it saves to the USB stick.
 
 Where files sit in the folder does not count. The Workshop moves them to its own places (`assets/`, `scripts/`, `files/`) and only compares what they hold.
 
