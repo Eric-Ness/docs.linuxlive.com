@@ -1,9 +1,13 @@
 ---
 title: Changelog
-description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.0, newest first.
+description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.1, newest first.
 ---
 
 These are the releases of the open-source build pipeline, [Eric-Ness/linuxlive](https://github.com/Eric-Ness/linuxlive), that linuxlive.com and the template build with. A distro repository builds with the release named in its `.github/workflows/build.yml`; see [Pin a release](/spec/github-actions/#pin-a-release). Dates are when each release was tagged.
+
+## v0.11.1 (19 December 2026)
+
+- **A pale wallpaper no longer fails a styled Cinnamon build.** The look's welcome window covers much of the test screen, so a light wallpaper could miss the wallpaper check by a fraction even though the desktop was right. With `branding.look: linuxlive`, the build now measures the wallpaper around that window.
 
 ## v0.11.0 (19 December 2026)
 
