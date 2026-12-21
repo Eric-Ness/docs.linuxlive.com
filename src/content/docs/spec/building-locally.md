@@ -39,7 +39,7 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-To build with a particular release, as GitHub does, check out its tag: `git checkout v0.11.1`.
+To build with a particular release, as GitHub does, check out its tag: `git checkout v0.11.2`.
 
 ## 3. Build
 

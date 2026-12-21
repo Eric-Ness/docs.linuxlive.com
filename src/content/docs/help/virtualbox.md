@@ -6,7 +6,7 @@ description: How to try a linuxlive ISO in a VirtualBox virtual machine, with no
 A virtual machine runs the ISO in a window, so you can look around without a USB stick or a restart. [VirtualBox](https://www.virtualbox.org/) works on Windows, Linux and Macs with an Intel chip. The steps below are for VirtualBox 7.
 
 :::note
-linuxlive's own tests boot every ISO in QEMU, not VirtualBox. Only the TestOS Ubuntu example has been tried in VirtualBox. If something here does not match what you see, tell us at github.com/Eric-Ness/linuxlive/issues.
+linuxlive's own tests boot every ISO in QEMU, not VirtualBox. A few Ubuntu and Debian ISOs have been tried in VirtualBox, but no Fedora one. If something here does not match what you see, tell us at github.com/Eric-Ness/linuxlive/issues.
 :::
 
 ## Create the machine
@@ -38,6 +38,8 @@ Choosing the ISO in step 1 attaches it as the machine's optical drive, which is 
 
 - **The boot splash** with your logo. Where early graphics are not available, a text screen with your distro's name shows instead. That is normal.
 - **Your desktop** with your wallpaper, logged in automatically: as `live` on Ubuntu, `liveuser` on Fedora, with no password. A kiosk distro shows its app instead.
+
+An ISO built with linuxlive v0.11.1 or older shows "vmwgfx seems to be running on an unsupported hypervisor" and "This configuration is likely broken" for a moment as it starts. It is harmless: VirtualBox's graphics card imitates VMware's, and Linux notices. Newer builds keep it off the screen.
 
 If the screen is small, change the resolution in the desktop's display settings. VirtualBox's Guest Additions are not included, so resizing the window does not resize the desktop.
 

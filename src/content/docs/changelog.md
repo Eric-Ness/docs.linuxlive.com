@@ -1,9 +1,14 @@
 ---
 title: Changelog
-description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.1, newest first.
+description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.2, newest first.
 ---
 
 These are the releases of the open-source build pipeline, [Eric-Ness/linuxlive](https://github.com/Eric-Ness/linuxlive), that linuxlive.com and the template build with. A distro repository builds with the release named in its `.github/workflows/build.yml`; see [Pin a release](/spec/github-actions/#pin-a-release). Dates are when each release was tagged.
+
+## v0.11.2 (21 December 2026)
+
+- **No more "This configuration is likely broken" at startup in VirtualBox.** VirtualBox's virtual graphics card imitates VMware's, and Linux's driver for it printed three harmless lines before the boot splash. Kernel errors now stay off the boot screen (`loglevel=3`), on every base, live and installed. They are still in the log (`journalctl -k -b`), and critical ones still show.
+- The build checks that the installed system has the setting.
 
 ## v0.11.1 (19 December 2026)
 
