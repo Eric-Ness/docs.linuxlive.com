@@ -80,11 +80,11 @@ From [My distros](/distros/my-distros/), **Rebuild now** and the other buttons c
 
 ## A package name that doesn't exist
 
-**What you see**: the **Build image** step fails. The last lines of its log are from the base's package manager (apt on Ubuntu, dnf on Fedora), saying it cannot find the package.
+**What you see**: the **Build image** step fails. The last lines of its log are from the base's package manager (apt on Ubuntu and Debian, dnf on Fedora), saying it cannot find the package.
 
-**Why**: `packages` installs from the base's own archive, Ubuntu 26.04's or Fedora 44's. The spec check only looks at the shape of a name, not whether the package exists, so a typo or a package from another distribution only shows when the image is built.
+**Why**: `packages` installs from the base's own archive, Ubuntu 26.04's, Fedora 44's or Debian 13's. The Workshop warns about names it cannot find there, but does not stop you. The spec check only looks at the shape of a name, so in a spec written by hand, a typo or a package from another distribution only shows when the image is built.
 
-**What to do**: look up the exact name in the base's own archive, fix it in **Extras** or `packages`, and build again. A name from Ubuntu will not always work on Fedora, or the other way round.
+**What to do**: look up the exact name in the base's own archive, fix it in **Extras** or `packages`, and build again. A name from one base will not always work on another: `dump1090-mutability` is in Ubuntu's archive but not in Debian 13's.
 
 ## A Flathub app that doesn't exist, or isn't for this CPU
 
