@@ -13,18 +13,20 @@ Package names from your base's own archive, separated by spaces: Ubuntu's apt ar
 
 Under the field, the Workshop lists what it will install, word by word: "Will install 2: htop, vim." That makes it easy to spot a sentence typed by mistake.
 
-### The word checks
+### Checking the names
 
-A wrong package name stops the build, so the Workshop warns you about names that look wrong. It flags any word with a capital letter, and these ordinary words: and, the, a, an, or, with, for, of, to, font, fonts. The warning reads:
+The Workshop looks each name up in your base's archive as you type, and warns about the ones it cannot find. If a name is close to a real one, it suggests that:
 
-> Check fonts: package names are usually lower case and never ordinary words. A wrong name stops the build.
+> Not available on Debian 13: vim-enhanced. Did you mean vim? The build will stop on it, so correct or remove it.
+
+The warning shows again on **Get it**. If you change the base, the names are checked again for the new one. Packages linuxlive leaves out on purpose, such as `firefox` on Ubuntu, count as not available: add those apps on the Apps step instead.
+
+The list of names is refreshed once a month, so a package that is only days old may be flagged although it exists. It covers ordinary PCs (amd64), so it does not notice a package that is missing only on ARM64.
 
 This is only a warning, and it does not block the buttons on **Get it**. These do:
 
 - characters a package name cannot have. Names are letters, digits and `+ . _ -`, starting with a letter or digit ("Package names are letters, digits and + . _ - (not …).")
 - more than 100 packages
-
-The Workshop cannot check that a package exists. The build finds out.
 
 ## Scripts
 
