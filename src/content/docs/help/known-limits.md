@@ -42,7 +42,7 @@ linuxlive is young. Everything below is known; there is no need to report it aga
 | --- | --- |
 | **Real hardware** | Every build boots in QEMU. No linuxlive ISO has been tested on real hardware yet. Reports are very welcome. |
 | **Secure Boot on real PCs** | It works with Secure Boot firmware in QEMU, using each base's signed boot chain. See [Secure Boot](/help/secure-boot/). |
-| **VirtualBox** | Only the TestOS Ubuntu example has been tried in VirtualBox. No Debian-based ISO has been. |
+| **VirtualBox** | A few Ubuntu and Debian ISOs have been tried in VirtualBox. No Fedora-based ISO has been. |
 | **GNOME on Fedora, KDE on Ubuntu** | These compile and are covered by linuxlive's unit tests, but CI does not build or boot them. CI boots GNOME on Ubuntu and Debian, KDE on Fedora and Debian, and Cinnamon on all three. |
 | **Ventoy and other writers that unpack the ISO** | linuxlive's USB tests write the image byte for byte. See [USB stick](/help/usb-stick/). |
 
