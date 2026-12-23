@@ -1,9 +1,13 @@
 ---
 title: Changelog
-description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.3, newest first.
+description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.4, newest first.
 ---
 
 These are the releases of the open-source build pipeline, [Eric-Ness/linuxlive](https://github.com/Eric-Ness/linuxlive), that linuxlive.com and the template build with. A distro repository builds with the release named in its `.github/workflows/build.yml`; see [Pin a release](/spec/github-actions/#pin-a-release). Dates are when each release was tagged.
+
+## v0.11.4 (23 December 2026)
+
+- **A kiosk with linuxlive's Cinnamon look no longer fails its build.** Kiosk mode shows one app full screen, with no desktop, but the build still looked for the look's theme and welcome window and failed every time. It now skips those checks in kiosk mode.
 
 ## v0.11.3 (23 December 2026)
 

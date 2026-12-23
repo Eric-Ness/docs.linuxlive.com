@@ -3,7 +3,7 @@ title: Examples
 description: The example specs in the pipeline's repository, what each one shows, and two of them in full.
 ---
 
-The pipeline's repository has twenty-three example specs in [examples/](https://github.com/Eric-Ness/linuxlive/tree/main/examples). CI builds and boots nineteen of them on each change to the pipeline, so those are known to work at v0.11.3. The other four show styles of the [look](/spec/reference/#brandingstyle). Copy the one closest to what you want and change it.
+The pipeline's repository has twenty-three example specs in [examples/](https://github.com/Eric-Ness/linuxlive/tree/main/examples). CI builds and boots nineteen of them on each change to the pipeline, so those are known to work at v0.11.4. The other four show styles of the [look](/spec/reference/#brandingstyle). Copy the one closest to what you want and change it.
 
 Their art is in `examples/assets/`, so the paths in them start with `assets/`.
 

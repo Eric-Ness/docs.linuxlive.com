@@ -250,6 +250,8 @@ The app runs in Cage on the first console, as the user `linuxlive-kiosk`, instea
 
 `desktop` is still required: it is what **Install** starts and what an installed system uses.
 
+The kiosk's screen has no desktop, so [the look](#branding) (`branding.look`) doesn't show on it. Before v0.11.4, a kiosk with the look always failed its build check.
+
 ## packages
 
 Packages from the base's own archive: Ubuntu's or Debian's, with apt, or Fedora's, with dnf. Since v0.4.0. On Debian, look names up on [packages.debian.org](https://packages.debian.org/).
