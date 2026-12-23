@@ -1,9 +1,14 @@
 ---
 title: Changelog
-description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.2, newest first.
+description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.3, newest first.
 ---
 
 These are the releases of the open-source build pipeline, [Eric-Ness/linuxlive](https://github.com/Eric-Ness/linuxlive), that linuxlive.com and the template build with. A distro repository builds with the release named in its `.github/workflows/build.yml`; see [Pin a release](/spec/github-actions/#pin-a-release). Dates are when each release was tagged.
+
+## v0.11.3 (23 December 2026)
+
+- **A package listed by a name another package provides no longer fails the build.** On Debian 13, `dnsutils` is only a name: apt installs `bind9-dnsutils` for it. The tools were installed, but the build looked for a package literally called `dnsutils` and failed its check. It now counts the name as installed. Fedora already did.
+- The Debian test example lists `dnsutils`, so every release checks this.
 
 ## v0.11.2 (21 December 2026)
 
