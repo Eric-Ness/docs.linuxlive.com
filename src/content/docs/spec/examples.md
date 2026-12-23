@@ -3,7 +3,7 @@ title: Examples
 description: The example specs in the pipeline's repository, what each one shows, and two of them in full.
 ---
 
-The pipeline's repository has twenty-three example specs in [examples/](https://github.com/Eric-Ness/linuxlive/tree/main/examples). CI builds and boots nineteen of them on each change to the pipeline, so those are known to work at v0.11.2. The other four show styles of the [look](/spec/reference/#brandingstyle). Copy the one closest to what you want and change it.
+The pipeline's repository has twenty-three example specs in [examples/](https://github.com/Eric-Ness/linuxlive/tree/main/examples). CI builds and boots nineteen of them on each change to the pipeline, so those are known to work at v0.11.3. The other four show styles of the [look](/spec/reference/#brandingstyle). Copy the one closest to what you want and change it.
 
 Their art is in `examples/assets/`, so the paths in them start with `assets/`.
 
@@ -123,7 +123,7 @@ Things to notice:
 
 ## The others in brief
 
-**TestOS** (`testos-ubuntu.yaml`, `testos-fedora.yaml`, `testos-debian.yaml`) adds `htop` from the base's archive, copies `assets/extras/motd` to `/etc/motd`, runs a build, a first-boot and a first-login script from `assets/extras/`, and installs a file from a pinned commit of the linuxlive repository:
+**TestOS** (`testos-ubuntu.yaml`, `testos-fedora.yaml`, `testos-debian.yaml`) adds `htop` from the base's archive (on Debian, also `dnsutils`, a name another package provides), copies `assets/extras/motd` to `/etc/motd`, runs a build, a first-boot and a first-login script from `assets/extras/`, and installs a file from a pinned commit of the linuxlive repository:
 
 ```yaml
 repos:

@@ -260,6 +260,8 @@ Packages from the base's own archive: Ubuntu's or Debian's, with apt, or Fedora'
 
 They are installed after the desktop, the installer and linuxlive's own packages. Names differ between the bases: `vim` on Ubuntu and Debian is `vim-enhanced` on Fedora. A name the archive does not have fails the image build, not the check.
 
+Some names are only aliases that another package provides: on Debian 13, `dnsutils` installs `bind9-dnsutils`. The build counts the alias as installed. Before v0.11.3, it failed the check.
+
 ## files
 
 Files copied into the system. Since v0.4.0.
