@@ -8,7 +8,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
-const DIST = join(import.meta.dirname, '..', 'dist');
+// DIST: another folder to check, for the tests.
+const DIST = process.env.DIST || join(import.meta.dirname, '..', 'dist');
 const SITE = 'https://docs.linuxlive.com';
 const mode = process.argv[2];
 const MODES = ['links', 'privacy', 'content'];
