@@ -48,6 +48,7 @@ npm ci                 # install the pinned versions
 npm run dev            # live-reloading server at http://localhost:4321
 npm run build          # build to dist/; fails on a broken link in the Markdown (starlight-links-validator)
 npm run check          # build, then every check below
+npm test               # the checks themselves, on made-up sites: they catch what they are for
 npm run check:links    # every internal link and #fragment in dist/, sidebar and header included
 npm run check:privacy  # nothing loads from another site: fonts, scripts, images, styles
 npm run check:content  # every page was built and covers what it is for; images have alt text
