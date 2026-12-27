@@ -1,9 +1,14 @@
 ---
 title: Changelog
-description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.4, newest first.
+description: What each release of the linuxlive build pipeline added, from v0.1.0 to v0.11.5, newest first.
 ---
 
 These are the releases of the open-source build pipeline, [Eric-Ness/linuxlive](https://github.com/Eric-Ness/linuxlive), that linuxlive.com and the template build with. A distro repository builds with the release named in its `.github/workflows/build.yml`; see [Pin a release](/spec/github-actions/#pin-a-release). Dates are when each release was tagged.
+
+## v0.11.5 (27 December 2026)
+
+- **Message boxes get the right corners in linuxlive's Cinnamon look.** In older-style (GTK 3) apps, message boxes and their buttons ignored the style's corner setting and used a far too large one. They now have the same corners as the rest of the desktop, square ones included.
+- The pipeline's check that every package in the catalog still exists now covers every package it can install, on all three bases and on ARM64.
 
 ## v0.11.4 (23 December 2026)
 
