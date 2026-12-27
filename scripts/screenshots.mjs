@@ -9,7 +9,8 @@ import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const BASE = (process.env.BASE || 'https://linuxlive.com').replace(/\/$/, '');
-const OUT = join(import.meta.dirname, '..', 'src', 'assets', 'shots');
+// OUT: another folder for them, for the tests.
+const OUT = process.env.OUT || join(import.meta.dirname, '..', 'src', 'assets', 'shots');
 const ART = process.env.ART || join(import.meta.dirname, '..', '..', 'linuxlive', 'examples', 'assets', 'lawndarts');
 const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync);
 if (!CHROME) { console.error('No Chrome or Edge found; set CHROME to one.'); process.exit(1); }
